@@ -1,13 +1,13 @@
 {
-  "name": "夕食ごよみ｜我が家の献立帳",
+  "name": "夕食ごよみ",
   "short_name": "夕食ごよみ",
-  "description": "主菜・副菜・汁物の三品立て。月別の献立・買い物リスト・作り置きをまとめた我が家の献立帳。",
+  "description": "主菜・副菜・汁物の三品を、一年分の日めくりで。",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f7f3ea",
-  "theme_color": "#c14f33",
+  "background_color": "#ffffff",
+  "theme_color": "#0d6b4a",
   "lang": "ja",
   "icons": [
     {

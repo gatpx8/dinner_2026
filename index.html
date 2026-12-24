@@ -2,800 +2,573 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#c14f33">
-<title>夕食ごよみ｜我が家の献立帳</title>
-<!-- ホーム画面アプリ化（iOS Safari / Android Chrome） -->
+<title>夕食ごよみ</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="主菜・副菜・汁物の三品を、一年分の日めくりで。買い物リストと調理モードつきの我が家の献立帳。">
+<meta name="theme-color" content="#0d6b4a">
 <link rel="manifest" href="manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="夕食ごよみ">
-<meta name="mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Maru+Gothic:wght@400;500;700&family=Yuji+Syuku&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --ink:#2b2520;--sumi:#4a4036;--rice:#f7f3ea;--rice-2:#efe7d6;--warm:#e8dcc4;
-    --hassyoku:#c14f33;--hassyoku-soft:#d9785f;--matcha:#6b7a4a;--matcha-soft:#8a9968;
-    --konjo:#3d5a6c;--kuchiba:#b88a3e;--line:#d8cdb8;--shadow:rgba(60,48,32,.12);
-    --tip-bg:#fdf6e3;--tip-line:#e3c878;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:'Zen Maru Gothic',sans-serif;
-    background:radial-gradient(circle at 15% 8%,rgba(193,79,51,.05),transparent 45%),radial-gradient(circle at 85% 92%,rgba(107,122,74,.05),transparent 45%),var(--rice);
-    color:var(--ink);line-height:1.85;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:920px;margin:0 auto;padding:0 20px}
-  header{padding:56px 20px 36px;text-align:center}
-  .eyebrow{font-family:'Yuji Syuku',serif;letter-spacing:.5em;font-size:.82rem;color:var(--hassyoku);margin-bottom:18px;padding-left:.5em}
-  header h1{font-family:'Shippori Mincho',serif;font-weight:800;font-size:clamp(2.4rem,7vw,3.8rem);letter-spacing:.08em;line-height:1.3}
-  header h1 .small{display:block;font-size:.42em;font-weight:600;letter-spacing:.3em;color:var(--sumi);margin-top:14px}
-  .lead{max-width:540px;margin:22px auto 0;font-size:.96rem;color:var(--sumi)}
-  .tabs{display:flex;justify-content:center;gap:10px;margin:28px 0 0}
-  .tab-btn{font-family:'Shippori Mincho',serif;font-weight:700;font-size:1rem;padding:11px 26px;border-radius:999px;border:1.5px solid var(--line);background:#fffdf8;color:var(--sumi);cursor:pointer;transition:.2s;display:flex;align-items:center;gap:7px}
-  .tab-btn.active{background:var(--hassyoku);color:#fff;border-color:var(--hassyoku);box-shadow:0 6px 16px rgba(193,79,51,.25)}
-  .today-btn{margin:18px auto 0;font-family:'Shippori Mincho',serif;font-weight:700;font-size:.95rem;padding:10px 26px;border-radius:999px;border:none;background:var(--matcha);color:var(--rice);cursor:pointer;transition:.2s;box-shadow:0 6px 16px rgba(107,122,74,.25)}
-  .today-btn:hover{background:var(--matcha-soft);transform:translateY(-2px)}
-  .view{display:none}.view.active{display:block}
-  /* 月セレクター */
-  .month-sel{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:26px 0 4px}
-  .msel-btn{font-family:'Shippori Mincho',serif;font-weight:800;font-size:1.05rem;padding:8px 22px;border-radius:14px;border:1.5px solid var(--line);background:#fffdf8;color:var(--sumi);cursor:pointer;transition:.2s}
-  .msel-btn.active{background:var(--ink);color:var(--rice);border-color:var(--ink)}
-  .shun{margin:22px auto 8px;max-width:920px;background:var(--rice-2);border:1px solid var(--line);border-radius:18px;padding:22px 26px}
-  .shun h2{font-family:'Shippori Mincho',serif;font-size:1.05rem;letter-spacing:.12em;margin-bottom:12px;display:flex;align-items:center;gap:10px}
-  .shun h2::before{content:"旬";font-family:'Yuji Syuku',serif;background:var(--matcha);color:var(--rice);width:1.7em;height:1.7em;display:grid;place-items:center;border-radius:8px;font-size:.85em}
-  .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chip{font-size:.84rem;background:var(--rice);border:1px solid var(--line);padding:5px 13px;border-radius:999px;color:var(--sumi)}
-  .nav{position:sticky;top:0;z-index:20;background:rgba(247,243,234,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:30px}
-  .nav .wrap{display:flex;gap:6px;padding:12px 20px;justify-content:center;flex-wrap:wrap}
-  .nav-tab{font-size:.86rem;font-weight:700;text-decoration:none;color:var(--sumi);padding:7px 16px;border-radius:999px;transition:.2s;border:none;background:transparent;cursor:pointer;font-family:'Zen Maru Gothic',sans-serif}
-  .nav-tab:hover{background:var(--warm);color:var(--ink)}
-  .nav-tab.active{background:var(--hassyoku);color:#fff}
-  .sec-panel{display:none}.sec-panel.active{display:block}
-  section{padding:40px 0 8px}
-  .sec-head{margin-bottom:24px}
-  .sec-head .label{font-family:'Yuji Syuku',serif;font-size:.8rem;letter-spacing:.4em;color:var(--hassyoku)}
-  .sec-head h2{font-family:'Shippori Mincho',serif;font-weight:800;font-size:clamp(1.6rem,4vw,2.2rem);letter-spacing:.06em;margin-top:6px}
-  .sec-head p{color:var(--sumi);font-size:.92rem;margin-top:8px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
-  .day{background:#fffdf8;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 6px 18px var(--shadow);transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column;cursor:pointer}
-  .day:hover{transform:translateY(-3px);box-shadow:0 12px 26px var(--shadow)}
-  .day:focus-visible{outline:3px solid var(--hassyoku);outline-offset:2px}
-  .day.today{border:2px solid var(--hassyoku);box-shadow:0 8px 22px rgba(193,79,51,.28)}
-  .day.today .day-tag.today-badge{background:var(--hassyoku)}
-  .today-chip{font-size:.66rem;font-weight:700;background:var(--hassyoku);color:#fff;padding:2px 9px;border-radius:999px;margin-left:6px;letter-spacing:.06em}
-  .day-top{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px dashed var(--line);background:linear-gradient(180deg,var(--rice-2),#fffdf8)}
-  .day-date{display:flex;align-items:baseline;gap:6px}
-  .day-date .d{font-family:'Shippori Mincho',serif;font-weight:800;font-size:1.5rem;line-height:1}
-  .day-date .w{font-size:.78rem;color:var(--sumi)}
-  .day-date .w.sat{color:var(--konjo)}.day-date .w.sun{color:var(--hassyoku)}
-  .day-tag{font-size:.7rem;letter-spacing:.08em;background:var(--ink);color:var(--rice);padding:3px 10px;border-radius:999px}
-  .day-tag.fish{background:var(--konjo)}.day-tag.veg{background:var(--matcha)}
-  .dishes{padding:14px 18px 6px;display:flex;flex-direction:column;gap:11px;flex:1}
-  .dish{display:flex;gap:10px;align-items:flex-start}
-  .dish .role{flex:0 0 auto;width:2.6em;text-align:center;font-family:'Yuji Syuku',serif;font-size:.72rem;padding:3px 0;border-radius:7px;color:#fff;line-height:1.3;margin-top:2px}
-  .dish.main .role{background:var(--hassyoku)}.dish.side .role{background:var(--matcha-soft)}.dish.soup .role{background:var(--konjo)}
-  .dish .name{font-size:.94rem;font-weight:500}
-  .dish .name small{display:block;color:var(--sumi);font-size:.76rem;font-weight:400}
-  .tap-hint{padding:6px 18px 14px;font-size:.74rem;color:var(--hassyoku);text-align:right;font-weight:700}
-  #kaimono .week-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
-  .week-tab{font-family:'Shippori Mincho',serif;font-weight:700;font-size:.9rem;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:#fffdf8;color:var(--sumi);cursor:pointer;transition:.2s}
-  .week-tab.active{background:var(--matcha);color:var(--rice);border-color:var(--matcha)}
-  .shop-panel{display:none}.shop-panel.active{display:block}
-  .shop-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
-  .week-range{font-size:.84rem;color:var(--sumi)}
-  .copy-btn{font-size:.8rem;font-weight:700;border:1px solid var(--matcha);color:var(--matcha);background:#fffdf8;border-radius:999px;padding:6px 16px;cursor:pointer;transition:.2s}
-  .copy-btn:hover{background:var(--matcha);color:#fff}
-  .shop-cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
-  .shop-cat{background:#fffdf8;border:1px solid var(--line);border-radius:16px;padding:18px 20px;border-top:4px solid var(--matcha)}
-  .shop-cat h4{font-family:'Shippori Mincho',serif;font-size:1.02rem;letter-spacing:.06em;margin-bottom:12px;display:flex;align-items:center;gap:8px}
-  .shop-cat h4 .ico{width:1.6em;height:1.6em;display:grid;place-items:center;border-radius:7px;background:var(--matcha);color:var(--rice);font-size:.8em;font-family:'Yuji Syuku',serif}
-  .shop-cat.cat-meat h4 .ico{background:var(--hassyoku)}.shop-cat.cat-meat{border-top-color:var(--hassyoku)}
-  .shop-cat.cat-fish h4 .ico{background:var(--konjo)}.shop-cat.cat-fish{border-top-color:var(--konjo)}
-  .shop-cat.cat-other h4 .ico{background:var(--kuchiba)}.shop-cat.cat-other{border-top-color:var(--kuchiba)}
-  .shop-cat ul{list-style:none}
-  .shop-cat li{font-size:.88rem;padding:6px 0 6px 26px;position:relative;border-bottom:1px dashed var(--line);color:var(--sumi);cursor:pointer;display:flex;justify-content:space-between;gap:8px}
-  .shop-cat li:last-child{border-bottom:none}
-  .shop-cat li .qty{color:var(--kuchiba);font-weight:700;flex:0 0 auto}
-  .shop-cat li::before{content:"";position:absolute;left:2px;top:11px;width:14px;height:14px;border:1.5px solid var(--matcha);border-radius:4px}
-  .shop-cat li.done{color:#b3a892}.shop-cat li.done .name-txt{text-decoration:line-through}
-  .shop-cat li.done .qty{color:#c9bfa8}.shop-cat li.done::before{background:var(--matcha);border-color:var(--matcha)}
-  .stock-intro{background:linear-gradient(135deg,var(--kuchiba),#9a7332);color:var(--rice);border-radius:20px;padding:26px 28px;margin-bottom:26px}
-  .stock-intro h3{font-family:'Shippori Mincho',serif;font-size:1.25rem;letter-spacing:.06em;margin-bottom:8px}
-  .stock-intro p{font-size:.9rem;opacity:.95}
-  .stock-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
-  .stock{background:#fffdf8;border:1px solid var(--line);border-radius:16px;padding:20px 22px;border-left:5px solid var(--kuchiba);cursor:pointer;transition:transform .2s,box-shadow .2s}
-  .stock:hover{transform:translateY(-3px);box-shadow:0 10px 24px var(--shadow)}
-  .stock:focus-visible{outline:3px solid var(--kuchiba);outline-offset:2px}
-  .stock h4{font-family:'Shippori Mincho',serif;font-size:1.12rem;letter-spacing:.04em;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-  .keep{flex:0 0 auto;font-size:.72rem;font-weight:700;color:var(--kuchiba);border:1px solid var(--kuchiba);border-radius:999px;padding:2px 10px;white-space:nowrap}
-  .stock .preview{font-size:.84rem;color:var(--sumi);margin-bottom:10px}
-  .stock .s-hint{font-size:.74rem;color:var(--kuchiba);text-align:right;font-weight:700}
-  footer{margin-top:60px;padding:40px 20px;text-align:center;border-top:1px solid var(--line);color:var(--sumi);font-size:.84rem}
-  footer .mark{font-family:'Yuji Syuku',serif;font-size:1.4rem;color:var(--hassyoku);letter-spacing:.3em;margin-bottom:10px}
-  #archiveView .arc-month-tabs{display:flex;gap:8px;justify-content:center;margin-bottom:8px;flex-wrap:wrap}
-  .month-tab{font-family:'Shippori Mincho',serif;font-weight:700;font-size:1rem;padding:9px 20px;border-radius:999px;border:1px solid var(--line);background:#fffdf8;color:var(--sumi);cursor:pointer;transition:.2s}
-  .month-tab.active{background:var(--hassyoku-soft);color:#fff;border-color:var(--hassyoku-soft)}
-  .total-badge{display:inline-block;background:var(--matcha);color:var(--rice);font-family:'Shippori Mincho',serif;font-weight:700;padding:7px 20px;border-radius:999px;margin:0 auto 24px;font-size:.92rem}
-  .total-wrap{text-align:center}
-  .cal-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
-  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;background:#fffdf8;border:1px solid var(--line);border-radius:18px;padding:16px;min-width:280px}
-  .cal .wd{text-align:center;font-size:.78rem;font-weight:700;padding:6px 0;color:var(--sumi);min-width:0}
-  .cal .wd.sun{color:var(--hassyoku)}.cal .wd.sat{color:var(--konjo)}
-  .cal .cell{aspect-ratio:1/1;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.72rem;background:var(--rice);border:1px solid transparent;transition:.15s;padding:2px;min-width:0;min-height:0;overflow:hidden}
-  .cal .cell.has{background:#fff;border-color:var(--line);cursor:pointer}
-  .cal .cell.has:hover{border-color:var(--hassyoku);transform:scale(1.04)}
-  .cal .cell.today{box-shadow:0 0 0 2px var(--hassyoku);border-color:var(--hassyoku)!important}
-  .cal .cell .cd{font-weight:700;color:var(--sumi)}
-  .cal .cell .ce{font-size:1.3rem;line-height:1}
-  .cal .cell.empty{background:transparent;border:none}
-  .cal-name{text-align:center;font-size:.6rem;color:var(--sumi);line-height:1.2;margin-top:1px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  @media(max-width:560px){.cal{gap:4px;padding:10px}.cal .cell .ce{font-size:1rem}.cal-name{display:none}}
-  .modal-bg{position:fixed;inset:0;background:rgba(43,37,32,.6);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:100;
-    padding:16px;
-    padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom));
-    padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
-  .modal-bg.open{display:flex}
-  /* モーダル本体：ヘッダー固定＋本文だけ内部スクロール。高さは iOS Safari で破綻しない dvh を使用 */
-  .modal{background:var(--rice);border-radius:22px;max-width:680px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:pop .25s ease;
-    display:flex;flex-direction:column;overflow:hidden;
-    max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px)}
-  @keyframes pop{from{transform:translateY(16px);opacity:0}to{transform:translateY(0);opacity:1}}
-  .modal-head{flex:0 0 auto;background:var(--ink);color:var(--rice);padding:20px 26px;border-radius:22px 22px 0 0;display:flex;justify-content:space-between;align-items:center;z-index:2}
-  .modal-head .mdate{font-family:'Shippori Mincho',serif;font-size:1.3rem;font-weight:800}
-  .modal-close{background:none;border:none;color:var(--rice);font-size:1.6rem;cursor:pointer;line-height:1;padding:4px 8px}
-  .modal-body{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px 26px 30px}
-  .recipe-block{padding:22px 0;border-bottom:1px solid var(--line)}
-  .recipe-block:last-child{border-bottom:none}
-  .recipe-block .rb-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-  .recipe-block .rb-role{font-family:'Yuji Syuku',serif;font-size:.74rem;color:#fff;padding:4px 9px;border-radius:7px}
-  .recipe-block.r-main .rb-role{background:var(--hassyoku)}.recipe-block.r-side .rb-role{background:var(--matcha-soft)}.recipe-block.r-soup .rb-role{background:var(--konjo)}
-  .recipe-block h3{font-family:'Shippori Mincho',serif;font-size:1.18rem;letter-spacing:.04em}
-  .recipe-cols{display:grid;grid-template-columns:1fr 1.5fr;gap:18px}
-  .recipe-cols .col-label{font-size:.76rem;font-weight:700;color:var(--matcha);letter-spacing:.12em;margin-bottom:7px}
-  .recipe-cols .ing{list-style:none;font-size:.86rem;color:var(--sumi)}
-  .recipe-cols .ing li{padding:2px 0 2px 14px;position:relative}
-  .recipe-cols .ing li::before{content:"・";position:absolute;left:0;color:var(--matcha)}
-  .recipe-cols .steps{list-style:none;counter-reset:st;font-size:.88rem}
-  .recipe-cols .steps li{padding:0 0 11px 32px;position:relative;color:var(--ink);line-height:1.7}
-  .recipe-cols .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:1px;width:22px;height:22px;background:var(--hassyoku);color:#fff;border-radius:50%;display:grid;place-items:center;font-size:.74rem;font-weight:700}
-  .tip{margin-top:14px;background:var(--tip-bg);border-left:4px solid var(--tip-line);border-radius:0 10px 10px 0;padding:12px 16px;font-size:.85rem;color:var(--sumi)}
-  .tip b{color:var(--kuchiba)}
-  @media(max-width:560px){.recipe-cols{grid-template-columns:1fr;gap:12px}}
-  @media(max-width:480px){.nav .wrap{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}header{padding:44px 16px 28px}.tabs{flex-wrap:wrap}}
-  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-  .toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--rice);padding:12px 24px;border-radius:999px;font-size:.86rem;opacity:0;pointer-events:none;transition:.3s;z-index:200}
-  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-  /* レシピのアクション（作った／お気に入り） */
-  .recipe-actions{display:flex;gap:10px;padding:6px 0 18px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:6px}
-  .ract{font-family:'Zen Maru Gothic',sans-serif;font-weight:700;font-size:.86rem;padding:9px 20px;border-radius:999px;border:1.5px solid var(--line);background:#fffdf8;color:var(--sumi);cursor:pointer;transition:.2s}
-  .ract:hover{border-color:var(--sumi)}
-  .ract.made.on{background:var(--matcha);color:#fff;border-color:var(--matcha)}
-  .ract.fav.on{background:var(--kuchiba);color:#fff;border-color:var(--kuchiba)}
-  /* 品目ごとの「作った」小ボタン（料理見出しの右） */
-  .ract.mini{margin-left:auto;padding:5px 14px;font-size:.78rem;white-space:nowrap;flex:0 0 auto}
-  .rb-head{flex-wrap:wrap}
-  .ract-hint{font-size:.76rem;color:var(--sumi);align-self:center;opacity:.85}
-  /* カードのバッジ */
-  .bdg{font-size:.64rem;font-weight:700;padding:2px 8px;border-radius:999px;display:none;line-height:1.4}
-  .day.is-made .bdg-made{display:inline-block;background:var(--matcha);color:#fff}
-  .day.is-made-all .bdg-made{background:var(--hassyoku)}
-  .day.is-fav .bdg-fav{display:inline-block;background:var(--kuchiba);color:#fff}
-  /* 検索ビュー */
-  .search-input{width:100%;max-width:560px;display:block;margin:0 auto 16px;font-family:'Zen Maru Gothic',sans-serif;font-size:1rem;padding:13px 22px;border-radius:999px;border:1.5px solid var(--line);background:#fffdf8;color:var(--ink)}
-  .search-input:focus{outline:none;border-color:var(--hassyoku);box-shadow:0 0 0 3px rgba(193,79,51,.12)}
-  .filter-bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
-  .filt{font-family:'Shippori Mincho',serif;font-weight:700;font-size:.86rem;padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:#fffdf8;color:var(--sumi);cursor:pointer;transition:.2s}
-  .filt.active{background:var(--hassyoku);color:#fff;border-color:var(--hassyoku)}
-  .search-count{text-align:center;font-size:.84rem;color:var(--sumi);margin-bottom:16px}
-  .search-results{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
-  .sresult{text-align:left;background:#fffdf8;border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;transition:.2s;font-family:inherit;display:block}
-  .sresult:hover{border-color:var(--hassyoku);transform:translateY(-2px);box-shadow:0 8px 18px var(--shadow)}
-  .sr-date{font-family:'Shippori Mincho',serif;font-weight:700;font-size:.8rem;color:var(--hassyoku)}
-  .sr-dish{font-size:1rem;font-weight:700;margin-top:2px;color:var(--ink)}
-  .sr-sub{font-size:.78rem;color:var(--sumi);margin-top:4px;line-height:1.5}
-  .sr-fav{color:var(--kuchiba)}.sr-made{color:var(--matcha)}
-  .search-empty{text-align:center;color:var(--sumi);padding:36px 0;font-size:.92rem}
-  .search-hint{font-size:.82rem;color:var(--sumi)}
-  .sr-note{color:var(--kuchiba)}
-  /* メモ欄 */
-  .recipe-note-wrap{padding:14px 0 18px;border-bottom:1px solid var(--line);margin-bottom:6px}
-  .rn-label{font-size:.82rem;font-weight:700;color:var(--matcha);letter-spacing:.04em;margin-bottom:8px}
-  .recipe-note{width:100%;font-family:'Zen Maru Gothic',sans-serif;font-size:.9rem;color:var(--ink);background:var(--tip-bg);border:1px solid var(--tip-line);border-radius:12px;padding:11px 14px;resize:vertical;line-height:1.7;min-height:56px}
-  .recipe-note:focus{outline:none;border-color:var(--kuchiba);box-shadow:0 0 0 3px rgba(184,138,62,.15)}
-  .rn-hint{font-size:.72rem;color:var(--sumi);margin-top:6px;opacity:.8}
-  .day.is-note .bdg-note{display:inline-block;background:var(--tip-line);color:var(--ink)}
+@font-face{font-family:"GoyomiNum";src:url(data:font/woff2;base64,d09GMgABAAAAAAV4AA8AAAAACawAAAUlAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbEBwgBmAANBEICok8h0MBNgIkAzQLHAAEIAWEGgcgDAcbkwcAjsK2bROFyeQpprOdiIdi7NfbRTXh0ayRJJFVs3ikaymE9iPiiSHeXLwrgZD+D7itfwOkhkmkOvECsaIIGzEqx12P64jFr4jp7x3X1p+FE7TzSBP5u17vWWMsWsPGpPhfFNEYAySgzjMNyMJsGxJRO/9HgFh6zgb/+QK1VG0KoVZ4QLWg+ovZy+jggdWjtMFp3zrQBU72ZzxCVoAD+cIiANzZ0+M/hPiLVFYCgxyDoa9dWMAwSBIoplT737sAzYZ4x8njH+uKpQcfEtDaYQjG0cMr5UXZZLEIjBQH+tMDQmzIOIN1Fq8t2QLiEulfyIEwoDfA2LwEJVifpXwJOitMzA5Si2VSvpMH3oNvHEdHKHous5SaQ1YATlEX7fsPb96+3XM3gthogrQYVGaUg0JtoO8zdgrwLTeuRD0hJXmo/bU3WiZCzAwTO+YKLkU34k+IWwikqD1IGoAirCOFBE3bbtuv4grhGsC9xD0q5kyaigdQnRQhzShr8QqoDiHU2Kthf04Thlls+V3KflgtJXVriByTgbFTPi9z+3Iu3boC+FX75bDU9kobg1Y57QVxzaZG1yM2guQQnzFLPr9B4lt3bpRuDMbHS2zbdm2SbaJe2RizWURcMQjNjrDwl8T9JXuElTSN2Jil1CFM6BciNjNFEyRO2Zn3SHzrVulB1O67+Yb9J/QhtteFEA2Zt/MYdOknt5ln4TPid8CwoQL0dtnWK2/Y5/Fq3fondG71E3BGsO527c4jyh2HR/CbvllabmUVuhpHIvamvFpYDJ7TZXc0fYvcB2HqvtNR/KFH8ZkC8Zi4FbTH/cYvJowmzRbMYer63Jr9j39I33zdVSChBxqqmqqNq07OTKqI11s8BmJVJXd04HM0bBr6ZHtym6HehTXOH7QW1G7qJiKq5FkZdZ+W/BU74GlxzTTE6ssP6fL6I2fMNPMjkg9iWQVOeot7mj/0nLhmh7NY+evR33qz+KI4p35HuvjrR9/vhdBZLHcgTc9L/PvB74rZLNOHThsmnul+eDOKczNr1pZm7bUcQ/uGsQVZT2FZ6aelXyQv8LL4ylIk7oXV4DVx88jL9c2dJamzuEV/xQ5iFknisuRVcDq06F5vG712/pQ7d+9HLmndwpxNy/7M0E9fW+IYsrj9NpwRvGWOaanr23MNMr9EyS7Cfz86um5mz9H1NL3Vfk4LfxzVctpN6Yb5Vtbcys2NZRYum3HdW7vAslx9/eD7TivLvQubvYsuavPbvArmmBUZo4r2Md4sLe8WkjOuyIDMq1sHXqxrHSpM0gmLv4od9OgK3KNPjVsJZ0KL2ir6+xtHtg1OyMqbG7Np6kudf6mIlcE3fheZp3Zl3yz50/DclLNgf6A8z80UJh1KLc5xv/JR9hcA/FwuumAf+T/3v3c57RwtgErJZP5YjBcR0v8LHIBQn1LnG8Q28HMDeMRBcE4deGc8eGQlOKQGXLIFtPGfvqwHZbaAPAQwBEGdZTyLOBIhMAWkQIU1bFEqAFEK1prQFhxNqg8PTYm58OsujQNlTTT13SnXGxsgVbceo/q0atZiAEanng9MiCDBgvnBYjGDUUUjg25eY7pFoz4GHNbeAANxXP4GpDZAvW6dfPK5h7V6nZiSDvsxe0ijBpgM3boqSRew6py5GK1kdXUmO2hhXq4uDSD5wArQBF59037y2c5mg3M4q77zDRsDy9MPk+6YtwZNOdz9Wk+UxAQL8JJiyFkPuvzNbEpf8awQ2Q/I//MLnKU=) format("woff2")}
+@font-face{font-family:"ZenAntiqueSub";src:url(titles.woff2) format("woff2");font-display:swap}
+/* 日めくりカレンダーの刷り色：平日は緑、土曜は青、日曜・祝日は赤。--day が画面全体の差し色になる */
+:root{color-scheme:light;--paper:#fff;--wall:#e9efe9;--ink:#1b211d;--sub:#56605a;--rule:#cdd6cf;--day:#0d6b4a;--day-soft:#e3f0e9;--mark:#ffe065;
+  --title:"ZenAntiqueSub","Zen Antique","Hiragino Mincho ProN","Yu Mincho",serif;
+  --num:"GoyomiNum","Hiragino Mincho ProN",serif;
+  --body:"Hiragino Sans","Hiragino Kaku Gothic ProN","BIZ UDPGothic","Yu Gothic UI","Noto Sans JP",sans-serif}
+.k-wk{--day:#0d6b4a;--day-soft:#e3f0e9}
+.k-sat{--day:#1a54a6;--day-soft:#e4ecf8}
+.k-sun{--day:#c9252d;--day-soft:#fbe7e6}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:120px}
+body{font:16px/1.65 var(--body);color:var(--ink);background:var(--wall);padding-bottom:calc(68px + env(safe-area-inset-bottom));overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+input,textarea{font-size:16px}
+:focus-visible{outline:3px solid var(--mark);outline-offset:1px;box-shadow:0 0 0 2px var(--ink)}
+h1,h2,h3{font-family:var(--title);font-weight:400;line-height:1.3}
+ul,ol{list-style:none}
+.w{max-width:1120px;margin:0 auto;padding:0 16px}
+
+/* 共通の部品 */
+.btn{min-height:48px;padding:0 20px;border-radius:6px;font-weight:700;border:1.5px solid var(--ink);background:var(--paper);display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;line-height:1.3}
+.btn.main{background:var(--day);border-color:var(--day);color:#fff}
+.btn.small{min-height:44px;padding:0 14px;font-size:14px}
+.btn.on{background:var(--mark)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.4;cursor:default}
+.link{min-height:44px;padding:0 4px;color:var(--day);font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick button{min-height:44px;padding:0 14px;border:1.5px solid var(--rule);border-radius:6px;background:var(--paper);font-size:15px}
+.pick button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
+.pick.roll{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}.pick.roll::-webkit-scrollbar{display:none}.pick.roll button{flex:none}
+.step{display:inline-flex;align-items:center;border:1.5px solid var(--rule);border-radius:6px;background:var(--paper)}
+.step button{width:46px;height:46px;font-size:22px;line-height:1}
+.step output{min-width:58px;text-align:center;font-weight:700}
+.empty{padding:36px 0;color:var(--sub);text-align:center}
+.top{position:sticky;top:0;z-index:20;background:var(--day);color:#fff;padding-top:env(safe-area-inset-top)}
+.top .w{display:flex;align-items:center;justify-content:space-between;min-height:48px}
+.top h1{font-size:21px}
+.top button{min-height:44px;padding:0 4px;font-size:14px;color:#fff;font-weight:700}
+
+/* 下のタブ */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--paper);border-top:1px solid var(--rule);padding-bottom:env(safe-area-inset-bottom);display:flex;justify-content:center}
+.tabs button{flex:1;max-width:190px;height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;color:var(--sub);border-top:4px solid transparent}
+.tabs svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.tabs button[aria-current=page]{color:var(--day);font-weight:700;border-top-color:var(--day)}
+
+/* きょう：日めくり */
+.stage{position:relative;max-width:1120px;margin:0 auto}
+.page{background:var(--paper);position:relative}
+.page.torn{position:absolute;inset:0;z-index:5;transform-origin:0 0;animation:tear .42s cubic-bezier(.5,0,.9,.6) forwards;pointer-events:none;box-shadow:0 10px 30px #0003}
+@keyframes tear{30%{transform:rotate(2.5deg) translateY(6px)}to{transform:rotate(13deg) translate(-12%,118%)}}
+.date{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;color:var(--day);padding:10px 16px 0}
+.date .v{writing-mode:vertical-rl;font-family:var(--title);font-size:27px;line-height:1.1;letter-spacing:.04em;justify-self:center}
+.date .n{font-family:var(--num);font-size:min(46vw,200px);line-height:.86;letter-spacing:-.045em;padding:8px 0 4px;font-variant-numeric:lining-nums}
+.koyomi{text-align:center;font-size:14px;color:var(--sub);padding:4px 16px 12px}
+.koyomi b{color:var(--day);font-size:15px}
+.jump{display:grid;grid-template-columns:1fr 1.2fr 1fr;border-block:1px solid var(--rule)}
+.jump button{min-height:46px;font-size:14px;font-weight:700;color:var(--sub)}
+.jump button+button{border-left:1px solid var(--rule)}
+.jump button:disabled{color:var(--day);cursor:default}
+/* 縦書きのお品書き（右から 主菜・副菜・汁物） */
+.shina{display:flex;flex-direction:row-reverse;justify-content:center;gap:6px;padding:16px 12px 6px}
+.shina button{flex:1 1 0;max-width:170px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 0 8px;border-radius:6px}
+.shina .main{flex:1.35 1 0;max-width:210px}
+.shina .role{font-size:13px;font-weight:700;color:var(--day);border-bottom:2px solid var(--day);padding:0 6px 1px}
+.shina .name{writing-mode:vertical-rl;font-family:var(--title);font-size:23px;line-height:1.35;height:226px;letter-spacing:.02em;text-align:start}
+.shina .main .name{font-size:32px}.shina .name{text-wrap:balance}
+.shina .t{font-size:13px;color:var(--sub);line-height:1.35;min-height:35px}
+.shina .t i{font-style:normal;display:block;color:var(--ink);background:var(--mark);padding:0 5px;border-radius:3px;width:max-content;margin:2px auto 0}
+.shina .off .name{color:#8d968f;text-decoration:line-through}
+.shina button:hover .name{color:var(--day)}
+.act{display:grid;grid-template-columns:1.5fr 1fr;gap:10px;padding:8px 16px 18px;max-width:560px;margin:0 auto}
+.act .btn{padding:0 10px}
+.next h2{font-size:23px;margin-bottom:6px}
+.next{padding:26px 16px 32px}
+.row{display:grid;grid-template-columns:62px 1fr auto;gap:12px;width:100%;text-align:left;padding:11px 0;border-top:1px solid var(--rule);align-items:center}
+.row .d{font-family:var(--num);font-size:33px;line-height:1;color:var(--day);display:flex;align-items:baseline;gap:4px}
+.row .d small{font:700 13px var(--body)}
+.row .m{font-family:var(--title);font-size:19px;line-height:1.35;display:block}
+.row .s{font-size:13px;color:var(--sub);line-height:1.5;display:block}
+.row .f{font-size:13px;text-align:right;color:var(--sub);line-height:1.5;white-space:nowrap}
+.row .f b{background:var(--mark);padding:0 5px;border-radius:3px;color:var(--ink);font-weight:400}
+.row:hover .m{color:var(--day)}
+
+/* こよみ・買い物・料理帳 */
+.head{background:var(--paper);border-bottom:1px solid var(--rule)}
+.head .w{padding-block:16px 14px}
+.mon{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mon h2{font-size:30px;text-align:center;color:var(--day)}
+.mon h2 small{font:400 14px var(--body);color:var(--sub);display:block}
+.mon .btn{width:48px;padding:0;font-size:20px}
+.shun{font-size:14px;margin-top:10px;line-height:2;text-align:center}
+.shun button{padding:3px 5px;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px}
+.sheetlist{background:var(--paper);margin-top:16px;padding:0 16px}
+.sheetlist .row:first-child{border-top:0}
+.row.now{background:var(--day-soft);margin:0 -16px;padding-inline:16px;width:calc(100% + 32px)}
+.fest{color:var(--day);font-weight:700}
+.lbl{font-size:14px;font-weight:700;margin:14px 0 6px}.lbl:first-child{margin-top:0}
+.line{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.cats{columns:320px 3;column-gap:16px;margin-top:16px}
+.cat{background:var(--paper);break-inside:avoid;margin-bottom:16px;padding:14px 16px 6px}
+.cat h3{font-size:20px;margin-bottom:4px}
+.cat li{border-top:1px solid var(--rule)}
+.it{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;padding:9px 0;min-height:50px}
+.it .bx{width:24px;height:24px;border:2px solid var(--ink);border-radius:4px;display:grid;place-items:center}
+.it .bx svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:3;opacity:0}
+.it .q{font-weight:700;text-align:right;font-size:15px}
+.it small{display:block;font-size:13px;color:var(--sub);line-height:1.4}
+.it[aria-pressed=true] .bx{background:var(--day);border-color:var(--day)}
+.it[aria-pressed=true] .bx svg{opacity:1}
+.it[aria-pressed=true] .nm{text-decoration:line-through;color:var(--sub)}
+.it[aria-pressed=true] .q{color:var(--sub);font-weight:400}
+.add{display:flex;gap:8px;padding:10px 0}
+.add input{flex:1}
+.field{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--ink);border-radius:6px;background:var(--paper)}
+textarea.field{resize:vertical;line-height:1.6}
+details.pantry summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer;font-size:15px}
+details.pantry p{font-size:15px;padding-bottom:12px;line-height:1.9}
+.bar{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom));z-index:10;background:var(--paper);border-top:1px solid var(--rule);padding:10px 0}
+.bar .w{display:flex;gap:10px}.bar .btn{flex:1}
+.dish .d{font:700 13px/1.4 var(--body);color:var(--day);display:block}
+.hit{font-size:13px;color:var(--day);font-weight:700;display:block}
+.more{display:block;margin:16px auto}
+
+/* シート（レシピ・入れ替え・設定） */
+dialog{border:0;padding:0;color:inherit;background:var(--paper);width:100%;max-width:100%}
+dialog::backdrop{background:#0f1a14a8}
+.sheet{margin:auto auto 0;max-height:94dvh;height:94dvh;border-radius:12px 12px 0 0;overflow:hidden}
+.sheet[open]{display:flex;flex-direction:column}
+.sheet.short{height:auto}
+.sh{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--day);color:#fff;padding:4px 6px 4px 16px;flex:none}
+.sh h2{font-size:19px}
+.sh button{min-height:48px;padding:0 14px;font-weight:700;font-size:15px}
+.sb{overflow-y:auto;overscroll-behavior:contain;padding:18px 16px calc(28px + env(safe-area-inset-bottom));flex:1;-webkit-overflow-scrolling:touch}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--rule);flex:none}
+.trio button{min-height:52px;padding:6px;font-size:13px;color:var(--sub);line-height:1.35;border-bottom:4px solid transparent}
+.trio button b{display:block;font-size:14px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trio button[aria-selected=true]{border-bottom-color:var(--day);background:var(--day-soft)}
+.rc h3.t{font-size:29px;line-height:1.3}
+.rc .meta{color:var(--sub);font-size:14px;margin:4px 0 14px}
+.rc h4{font-size:15px;margin:22px 0 6px}
+.ing li{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-top:1px solid var(--rule)}
+.ing li span:last-child{font-weight:700;text-align:right}
+.how li{display:grid;grid-template-columns:34px 1fr;padding:10px 0;border-top:1px solid var(--rule);line-height:1.75}
+.how .no{font-family:var(--num);font-size:25px;line-height:1.1;color:var(--day)}
+.tip{background:var(--day-soft);padding:12px 14px;border-radius:6px;margin-top:16px;font-size:15px}
+.warn{background:var(--mark);padding:10px 14px;border-radius:6px;margin-top:14px;font-size:15px;font-weight:700}
+.rc .line{margin-top:14px;gap:8px}.rc .btn.small{padding:0 12px}.range{display:flex;justify-content:space-between;gap:12px;margin-top:12px}.range b{font-size:15px}.range span{white-space:nowrap;font-size:15px}
+.note{font-size:14px;color:var(--sub)}
+.toast{border:0;margin:0 auto;inset:auto 0 calc(84px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:#fff;border-radius:6px;padding:6px 8px 6px 16px;font-size:15px;align-items:center;gap:6px;min-height:46px}
+body[data-view=shopping] .toast{bottom:calc(150px + env(safe-area-inset-bottom))}
+.toast:popover-open,.toast.show{display:flex}
+.toast button{color:var(--mark);font-weight:700;min-height:44px;padding:0 10px}
+
+/* 作り方：三品を1枚に続けて載せる。押さなくても全部読める */
+.cooking{background:var(--paper);margin-top:12px;padding:16px 16px 8px;scroll-margin-top:48px}
+.ckh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
+.ckh h2{font-size:24px;color:var(--day)}
+.ckh p{width:100%}
+.cooking .rc{padding:20px 0 22px;border-bottom:6px solid var(--wall);margin-inline:-16px;padding-inline:16px;scroll-margin-top:48px}
+.cooking .rc:last-child{border-bottom:0}
+.rl{font-size:13px;font-weight:700;color:#fff;background:var(--day);display:inline-block;padding:1px 9px;border-radius:3px;margin-bottom:4px}
+.ing{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.ing li{padding:5px 0;font-size:15px;line-height:1.45;gap:8px}
+.how li{font-size:18px}
+.tm{display:inline;font:inherit;font-weight:700;color:var(--day);border-bottom:2px solid var(--day);padding:5px 1px 2px;margin:0 1px;background:var(--day-soft);line-height:1.2}
+.tms{position:fixed;left:0;right:0;bottom:calc(66px + env(safe-area-inset-bottom));z-index:25;display:flex;flex-wrap:wrap;gap:1px;background:var(--rule)}
+.tms div{flex:1 1 330px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:10px;padding:4px 6px 4px 14px;font-size:14px;line-height:1.3}
+.tms b{font-family:var(--num);font-size:29px;font-weight:400;font-variant-numeric:tabular-nums;margin-left:auto}
+.tms button{white-space:nowrap;min-height:44px;padding:0 10px;font-weight:700;color:var(--mark)}
+.tms .fin{background:var(--mark);color:var(--ink)}.tms .fin button{color:var(--ink)}
+.has-tm .toast{bottom:calc(140px + env(safe-area-inset-bottom))}
+.has-tm main{padding-bottom:130px}
+
+@media(max-height:760px) and (max-width:899px){.date .n{font-size:min(36vw,150px)}.shina .name{height:204px}}
+@media(min-width:700px){.sheet{margin:auto;max-width:720px;height:88dvh;border-radius:12px}}
+@media(min-width:900px){
+  .day-w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;max-width:1120px;margin:28px auto;padding:0 16px;align-items:start}
+  .stage{margin:0;width:100%;grid-column:1;grid-row:1}.next{grid-column:1;grid-row:2}.cooking{grid-column:2;grid-row:1/span 2;margin:0}
+  .day-w{grid-template-rows:auto 1fr;row-gap:36px}.page{padding-bottom:10px;box-shadow:0 2px 0 var(--rule),0 5px 0 #fff,0 7px 0 var(--rule),0 10px 0 #fff,0 12px 0 var(--rule)}
+  .shina .name{height:240px}.next{padding:0}
+  .date .n{font-size:200px}.date .v{font-size:34px}
+  .month{display:grid;grid-template-columns:repeat(7,1fr);padding:0;gap:1px;background:var(--rule);border:1px solid var(--rule)}
+  .month .row{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0;margin:0;width:auto;padding:10px;border:0;background:var(--paper);min-height:150px}
+  .month .row.now{background:var(--day-soft);padding:10px;width:auto;margin:0}
+  .month .row .m{font-size:17px;margin-top:4px}.month .row .f{text-align:left;margin-top:4px;white-space:normal}
+  .month .pad{background:var(--wall)}
+  .book{columns:2;column-gap:32px}.book .row{break-inside:avoid}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.page.torn{display:none}}
 </style>
 </head>
 <body>
-
-<header>
-  <div class="eyebrow">夕食ごよみ</div>
-  <h1>我が家の献立帳<span class="small">主菜・副菜・汁物の三品立て</span></h1>
-  <p class="lead">旬をすこし、毎日の夕食を三品で。各日のカードをタップすると、材料・作り方・コツが開きます。</p>
-  <div class="tabs">
-    <button class="tab-btn active" data-view="todayView">🍽 月別の献立</button>
-    <button class="tab-btn" data-view="archiveView">📅 献立アーカイブ</button>
-    <button class="tab-btn" data-view="searchView">🔍 さがす</button>
-  </div>
-  <div><button id="todayBtn" class="today-btn">🍳 今日の献立を見る</button></div>
-</header>
-
-<div class="view active" id="todayView">
-  <div class="month-sel" id="monthSel"></div>
-  <div class="shun wrap">
-    <h2 id="shunTitle">旬食材</h2>
-    <div class="chips" id="shunChips"></div>
-  </div>
-  <nav class="nav">
-    <div class="wrap">
-      <button class="nav-tab active" data-sec="kondate">献立</button>
-      <button class="nav-tab" data-sec="kaimono">買い物リスト</button>
-      <button class="nav-tab" data-sec="tsukurioki">作り置き</button>
-    </div>
-  </nav>
-  <section id="kondate" class="wrap sec-panel active">
-    <div class="sec-head">
-      <div class="label">K O N D A T E</div>
-      <h2 id="kondateTitle">献立</h2>
-      <p>カードをタップすると、三品それぞれの材料・作り方・コツが開きます。魚料理は週1〜2回。</p>
-    </div>
-    <div class="grid" id="calendar"></div>
+<div id="app">
+<header class="top"><div class="w"><h1>夕食ごよみ</h1><button id="openSet">設定・バックアップ</button></div></header>
+<main>
+  <section id="v-today"><div class="day-w">
+    <div class="stage" id="stage"></div>
+    <div class="cooking" id="cooking"></div>
+    <div class="next" id="next"></div>
+  </div></section>
+  <section id="v-calendar" hidden></section>
+  <section id="v-shopping" hidden></section>
+  <section id="v-dishes" hidden>
+    <div class="head"><div class="w">
+      <label class="lbl" for="q" style="display:block">使いたい食材や料理名</label>
+      <input id="q" class="field" type="search" placeholder="例：豚こま キャベツ 卵" enterkeyhint="search" autocomplete="off">
+      <p class="note" style="margin:6px 0 10px">スペースで区切って並べると、たくさん使える料理から順に出ます。</p>
+      <div class="pick roll" id="quick"></div>
+      <div class="pick roll" id="fSlot" style="margin-top:14px"></div>
+      <div class="pick roll" id="fMore" style="margin-top:8px"></div>
+    </div></div>
+    <div class="w"><p class="note" id="found" style="margin:14px 0 8px" role="status"></p></div>
+    <div class="w" style="padding:0"><div class="sheetlist book" id="book" style="margin-top:0"></div><button class="btn more" id="more">もっと見る</button></div>
   </section>
-  <section id="kaimono" class="wrap sec-panel">
-    <div class="sec-head">
-      <div class="label">K A I M O N O</div>
-      <h2>週ごとの買い物リスト</h2>
-      <p>献立から食材を分量つきで集計。「リストをコピー」でネットスーパーのメモにも貼れます。項目タップでチェック。</p>
-    </div>
-    <div class="week-tabs" id="weekTabs"></div>
-    <div id="shopPanels"></div>
-  </section>
-  <section id="tsukurioki" class="wrap sec-panel">
-    <div class="sec-head">
-      <div class="label">T S U K U R I O K I</div>
-      <h2>週末の作り置き</h2>
-      <p>カードをタップすると、材料・作り方・コツが開きます。平日の副菜やお弁当の支えに。</p>
-    </div>
-    <div class="stock-intro">
-      <h3>まとめて作って、平日らくらく</h3>
-      <p>冷蔵で3〜7日もつものを中心に。粗熱をとって清潔な容器で保存してください。</p>
-    </div>
-    <div class="stock-grid" id="stockGrid"></div>
-  </section>
+</main>
+<nav class="tabs" aria-label="画面の切り替え">
+  <button data-v="today"><svg viewBox="0 0 24 24"><path d="M5 5h14v15H5zM5 9h14M9 3v3M15 3v3M10.5 13l2-1v5"/></svg>きょう</button>
+  <button data-v="calendar"><svg viewBox="0 0 24 24"><path d="M4 5h16v15H4zM4 10h16M4 15h16M9.3 10v10M14.7 10v10"/></svg>こよみ</button>
+  <button data-v="shopping"><svg viewBox="0 0 24 24"><path d="M3 10h18l-2 10H5zM8 10l3-6M16 10l-3-6M9 13.5v3M12 13.5v3M15 13.5v3"/></svg>買い物</button>
+  <button data-v="dishes"><svg viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 0 1-5 7.4V20H9v-1.600A8 8 0 0 1 4 11zM9 8c-1-1.500 1-2 0-4M13 8c-1-1.500 1-2 0-4"/></svg>料理帳</button>
+</nav>
 </div>
-
-<div class="view" id="archiveView">
-  <section class="wrap">
-    <div class="sec-head" style="text-align:center">
-      <div class="label">A R C H I V E</div>
-      <h2>献立アーカイブ</h2>
-      <p>これまでの献立をカレンダーで振り返り。日付をタップで主菜が確認できます。</p>
-    </div>
-    <div class="total-wrap"><span class="total-badge" id="totalBadge"></span></div>
-    <div class="arc-month-tabs" id="monthTabs"></div>
-    <div class="cal-wrap" style="margin-top:22px"><div id="calArea"></div></div>
-  </section>
-</div>
-
-<div class="view" id="searchView">
-  <section class="wrap">
-    <div class="sec-head" style="text-align:center">
-      <div class="label">S A G A S U</div>
-      <h2>レシピをさがす</h2>
-      <p>食材や料理名で検索。お気に入り・作ったレシピも、ここで全月まとめて見られます。</p>
-    </div>
-    <input id="searchInput" class="search-input" type="search" placeholder="例：鶏肉、さば、れんこん、大根…" aria-label="食材や料理名で検索">
-    <div class="filter-bar" id="searchFilters">
-      <button class="filt active" data-f="all">すべて</button>
-      <button class="filt" data-f="fav">★ お気に入り</button>
-      <button class="filt" data-f="made">✓ 作った</button>
-      <button class="filt" data-f="note">📝 メモあり</button>
-    </div>
-    <div class="search-count" id="searchCount"></div>
-    <div class="search-results" id="searchResults"></div>
-  </section>
-</div>
-
-<footer>
-  <div class="mark">献</div>
-  <div>夕食ごよみ　2026年</div>
-  <div style="margin-top:6px;opacity:.7">三品立ての家庭献立／毎月追加</div>
-</footer>
-
-<div class="modal-bg" id="modalBg" role="dialog" aria-modal="true">
-  <div class="modal">
-    <div class="modal-head"><span class="mdate" id="modalDate"></span><button class="modal-close" id="modalClose" aria-label="閉じる">×</button></div>
-    <div class="modal-body" id="modalBody"></div>
-  </div>
-</div>
-<div class="toast" id="toast"></div>
+<dialog class="sheet" id="sheet" aria-labelledby="shT"><div class="sh"><h2 id="shT"></h2><button data-close>閉じる</button></div><div id="shTabs" class="trio" role="tablist" hidden></div><div class="sb" id="shB"></div></dialog>
+<div class="tms" id="tms" hidden role="status"></div>
+<div class="toast" id="toast" popover="manual" role="status"></div>
 
 <script src="data.js"></script>
 <script>
-
-
-
+"use strict";
 const $=id=>document.getElementById(id);
-const wkClass=w=>w==="土"?"sat":w==="日"?"sun":"";
-const tagInfo=t=>t==="fish"?{cls:"fish",txt:"魚の日"}:t==="veg"?{cls:"veg",txt:"野菜の日"}:{cls:"",txt:"肉の日"};
-let curMonth=MONTHS[0];
-const _td=new Date();const todayMonthLabel=(_td.getMonth()+1)+"月";const todayDay=_td.getDate();
-// 曜日の正規化：保存された w を信用せず、実日付(2026年)から曜日を再計算して暦と必ず一致させる
-// （データ上、7〜9月の w が1日ぶんズレていたため。以後 w が誤っても表示は常に正しくなる）
-const WDAY=["日","月","火","水","木","金","土"];
-Object.keys(recipesByMonth).forEach(mk=>{
-  const mnum=parseInt(mk,10);
-  if(!mnum)return;
-  recipesByMonth[mk].forEach(r=>{ r.w=WDAY[new Date(2026,mnum-1,r.d).getDay()]; });
-});
-// 買い物チェックの保存
-const CHECK_KEY="dinner_2026_checks";
-function getChecks(){try{return JSON.parse(localStorage.getItem(CHECK_KEY))||{}}catch(e){return {};}}
-function setCheck(key,done){const c=getChecks();if(done)c[key]=1;else delete c[key];try{localStorage.setItem(CHECK_KEY,JSON.stringify(c));}catch(e){}}
-// 作った／お気に入りの保存（レシピID = 月-日）
-const MADE_KEY="dinner_2026_made",FAV_KEY="dinner_2026_fav";
-function getMap(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return {};}}
-function setFlag(k,id,on){const m=getMap(k);if(on)m[id]=1;else delete m[id];try{localStorage.setItem(k,JSON.stringify(m));}catch(e){}}
-function rid(month,day){return month+"-"+day;}
-// 「作った」は品目単位（主菜/副菜/汁物）で保存する。キー = 月-日-slot
-const DISH_SLOTS=["main","side","soup"];
-function madeId(month,day,slot){return rid(month,day)+"-"+slot;}
-function madeCount(map,month,day){return DISH_SLOTS.filter(s=>map[madeId(month,day,s)]).length;}
-// 旧形式（日単位のキー "月-日"）を品目単位へ移行：その日の3品すべてを作った扱いにする。
-// 形式に合わないもの・壊れたデータは無視される（初期化されるだけで実害なし）。
-(function migrateMade(){
-  const m=getMap(MADE_KEY);let changed=false;
-  Object.keys(m).forEach(k=>{
-    if(/^.+月-\d+$/.test(k)){ // slot 区分が付いていない旧キー
-      DISH_SLOTS.forEach(s=>{m[k+"-"+s]=1;});
-      delete m[k];changed=true;
-    }
-  });
-  if(changed){try{localStorage.setItem(MADE_KEY,JSON.stringify(m));}catch(e){}}
-})();
-// メモの保存
-const NOTE_KEY="dinner_2026_notes";
-function getNote(id){return getMap(NOTE_KEY)[id]||"";}
-function setNote(id,text){const m=getMap(NOTE_KEY);if(text&&text.trim())m[id]=text;else delete m[id];try{localStorage.setItem(NOTE_KEY,JSON.stringify(m));}catch(e){}}
-function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
-function noteSection(month,day){
-  const id=rid(month,day);
-  return `<div class="recipe-note-wrap">
-    <div class="rn-label">📝 メモ（味の感想・代用したものなど）</div>
-    <textarea class="recipe-note" data-id="${id}" rows="2" placeholder="例：醤油を大さじ1に減らして薄味に。ぶり→さわらで代用しても◎">${esc(getNote(id))}</textarea>
-    <div class="rn-hint">入力すると自動で保存されます（この端末内）</div>
-  </div>`;
-}
-function actionBar(month,day){
-  const id=rid(month,day);
-  const fav=getMap(FAV_KEY)[id]?1:0;
-  return `<div class="recipe-actions">
-    <button class="ract fav${fav?' on':''}" data-act="fav" data-id="${id}">${fav?'★ お気に入り':'☆ お気に入り'}</button>
-    <span class="ract-hint">「作った」は主菜・副菜・汁物それぞれで記録できます↓</span>
-  </div>`;
-}
-// 各料理ブロックのヘッダーに表示する、品目ごとの「作った」トグルボタン
-function madeBtn(month,day,slot){
-  const on=getMap(MADE_KEY)[madeId(month,day,slot)]?1:0;
-  return `<button class="ract made mini${on?' on':''}" data-act="made" data-id="${madeId(month,day,slot)}">${on?'✓ 作った':'作った？'}</button>`;
-}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SLOTS=["main","side","soup"],ROLE={main:"主菜",side:"副菜",soup:"汁物",stock:"作り置き"};
 
-// ビュータブ
-document.querySelectorAll(".tab-btn").forEach(b=>{
-  b.addEventListener("click",()=>{
-    document.querySelectorAll(".tab-btn").forEach(x=>x.classList.remove("active"));
-    document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));
-    b.classList.add("active");$(b.dataset.view).classList.add("active");
-    if(b.dataset.view==="searchView")renderSearch();
-    window.scrollTo({top:0,behavior:"smooth"});
-  });
-});
+/* ───────── 日付と暦 ───────── */
+const WD="日月火水木金土";
+const day=(y,m,d)=>new Date(y,m,d,12); // 正午で持つと日付計算がずれない
+const add=(d,n)=>day(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const fromIso=s=>{const[a,b,c]=s.split("-").map(Number);return day(a,b-1,c)};
+const now=()=>{const t=new Date();return day(t.getFullYear(),t.getMonth(),t.getDate())};
+let TODAY=now();
+const md=d=>(d.getMonth()+1)+"月"+d.getDate()+"日",mdw=d=>md(d)+"（"+WD[d.getDay()]+"）";
+const kan=n=>{const k="〇一二三四五六七八九";return n<10?k[n]:(n<20?"":k[Math.floor(n/10)])+"十"+(n%10?k[n%10]:"")};
+// 二十四節気：太陽の黄経が15度ずつ進む日を、日本時間で求める
+const SEKKI="春分 清明 穀雨 立夏 小満 芒種 夏至 小暑 大暑 立秋 処暑 白露 秋分 寒露 霜降 立冬 小雪 大雪 冬至 小寒 大寒 立春 雨水 啓蟄".split(" ");
+function sunLon(ms){const T=(ms/864e5+2440587.5-2451545)/36525,r=Math.PI/180,M=(357.52911+35999.05029*T)*r;
+  const C=(1.914602-.004817*T)*Math.sin(M)+.019993*Math.sin(2*M)+.000289*Math.sin(3*M);
+  return(((280.46646+36000.76983*T+C-.00569-.00478*Math.sin((125.04-1934.136*T)*r))%360)+360)%360}
+function sekkiOf(d){const s=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-9*36e5,a=Math.floor(sunLon(s)/15),b=Math.floor(sunLon(s+864e5)/15);return a!==b?SEKKI[b]:""}
+const HOL={};
+function holidays(y){
+  if(HOL[y])return HOL[y];const h={},put=(m,d,n)=>h[iso(day(y,m-1,d))]=n;
+  const mon=(m,n)=>{const f=day(y,m-1,1).getDay();return 1+(8-f)%7+(n-1)*7};
+  put(1,1,"元日");put(1,mon(1,2),"成人の日");put(2,11,"建国記念の日");put(2,23,"天皇誕生日");put(4,29,"昭和の日");put(5,3,"憲法記念日");put(5,4,"みどりの日");put(5,5,"こどもの日");
+  put(7,mon(7,3),"海の日");put(8,11,"山の日");put(9,mon(9,3),"敬老の日");put(10,mon(10,2),"スポーツの日");put(11,3,"文化の日");put(11,23,"勤労感謝の日");
+  for(let d=18;d<26;d++){if(sekkiOf(day(y,2,d))==="春分")put(3,d,"春分の日");if(sekkiOf(day(y,8,d))==="秋分")put(9,d,"秋分の日")}
+  Object.keys(h).sort().forEach(k=>{let d=fromIso(k);if(d.getDay()===0){do d=add(d,1);while(h[iso(d)]);h[iso(d)]="振替休日"}});
+  Object.keys(h).forEach(k=>{const m=add(fromIso(k),1);if(!h[iso(m)]&&m.getDay()&&h[iso(add(m,1))]&&h[iso(add(m,1))]!=="振替休日")h[iso(m)]="国民の休日"});
+  return HOL[y]=h}
+const holiday=d=>holidays(d.getFullYear())[iso(d)]||"";
+const FEST={"1-7":"七草","3-3":"ひなまつり","7-7":"七夕","10-31":"ハロウィン","12-24":"クリスマスイブ","12-25":"クリスマス","12-31":"大晦日"};
+const fest=d=>[holiday(d),sekkiOf(add(d,1))==="立春"?"節分":FEST[(d.getMonth()+1)+"-"+d.getDate()]||"",sekkiOf(d)].filter(Boolean);
+const tone=d=>d.getDay()===0||holiday(d)?"k-sun":d.getDay()===6?"k-sat":"k-wk";
 
-// セクションタブ（献立・買い物リスト・作り置き）
-function activateSec(sec){
-  document.querySelectorAll(".nav-tab").forEach(x=>x.classList.toggle("active",x.dataset.sec===sec));
-  document.querySelectorAll(".sec-panel").forEach(x=>x.classList.toggle("active",x.id===sec));
-}
-document.querySelector(".nav .wrap").addEventListener("click",e=>{
-  const b=e.target.closest(".nav-tab");if(!b)return;activateSec(b.dataset.sec);
-});
+/* ───────── 材料の読み取りと人数の換算 ───────── */
+const QTY=/[0-9]|数[枚本]|適量|少々|少量|好み|たっぷり|ひとつまみ/;
+function parseIng(s){
+  if(/（[^）]*[ 　][^）]*）$/.test(s)&&!/[ 　]/.test(s.replace(/（.*$/,"")))return{n:s.replace(/（.*$/,""),q:s.replace(/^[^（]*（|）$/g,"")};
+  let m=s.match(/^(.*\S)[ 　]+(\S+)$/);if(m&&QTY.test(m[2]))return{n:m[1],q:m[2]};
+  m=s.match(/^(.*[）)])(\d.*)$/);if(m)return{n:m[1],q:m[2]};
+  m=s.match(/^(.+?)[ 　]+(\S.*)$/);return m&&QTY.test(m[2])?{n:m[1],q:m[2]}:{n:s,q:""}}
+const FR=[[.1,"1/10"],[.125,"1/8"],[1/6,"1/6"],[.2,"1/5"],[.25,"1/4"],[1/3,"1/3"],[.5,"1/2"],[2/3,"2/3"],[.75,"3/4"]];
+function fmt(n,unit){
+  if(/^(g|ml|cc|kg)$/i.test(unit)&&n>=20)return String(Math.round(n/5)*5);
+  if(Math.abs(n-Math.round(n))<.04)return String(Math.max(1,Math.round(n)));
+  const i=Math.floor(n),f=n-i,b=FR.reduce((a,c)=>Math.abs(c[0]-f)<Math.abs(a[0]-f)?c:a);
+  if(Math.abs(b[0]-f)<(b[0]<.25?.012:.05))return i?i+"と"+b[1]:b[1];return String(Math.round(n*10)/10)}
+function scaleQ(q,k){if(k===1)return q;
+  return scale0(q,k).replace(/小さじ3$/,"大さじ1")}
+function scale0(q,k){
+  return q.replace(/（[^）]*）|(\d+)と(\d+)\/(\d+)|(\d+)\/(\d+)|\d+(?:\.\d+)?/g,(m,a,b,c,e,f,off)=>{
+    if(m[0]==="（")return m;const u=(q.slice(off+m.length).match(/^(g|ml|cc|kg|cm|mm)/i)||[""])[0];if(/^(cm|mm)$/i.test(u))return m;
+    return fmt((a?+a+b/c:e?e/f:+m)*k,u)})}
+const secs=t=>{const out=[];t.replace(/(\d+)(?:[〜～](\d+))?(時間|分半|分|秒)(?:(\d+)秒)?/g,(m,a,b,u,s)=>{out.push({label:m,s:u==="秒"?+a:u==="時間"?a*3600:a*60+(u==="分半"?30:0)+(+s||0)})});return out};
+const IDLE=/(おく|おき|おい|漬け|浸|戻|冷や|冷蔵|なじ|休ませ|さら|水切り)/;
+function timeOf(o){let act=(o.slot==="main"?6:2)+o.ing.length*.7,wait=0;
+  o.steps.forEach(st=>{let hit=0;st.split(/[。、]/).forEach(p=>{secs(p).forEach(x=>{const m=x.s/60*(/片面|ずつ/.test(p)?2:1);hit=1;if(m>=10&&IDLE.test(p))wait=Math.max(wait,m);else act+=m})});if(!hit)act+=1.3});
+  return{act:Math.max(5,Math.round(act/5)*5),wait:wait>=20?wait:0}}
+const timeTxt=(t,br)=>"約"+t.act+"分"+(t.wait?(br?"<br>":"")+"＋おく"+(t.wait>=60?Math.round(t.wait/30)/2+"時間":Math.round(t.wait)+"分"):"");
 
-// 今日の献立ボタン
-$("todayBtn").addEventListener("click",()=>{
-  document.querySelectorAll(".tab-btn").forEach(x=>x.classList.toggle("active",x.dataset.view==="todayView"));
-  document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id==="todayView"));
-  activateSec("kondate");
-  if(recipesByMonth[todayMonthLabel]){
-    curMonth=todayMonthLabel;
-    document.querySelectorAll(".msel-btn").forEach(x=>x.classList.toggle("active",x.dataset.m===curMonth));
-    renderMonth();
-    // 今日のカードへスクロール（前後の日も見えるよう中央に）
-    requestAnimationFrame(()=>{
-      const el=$("calendar").querySelector(".day.today");
-      if(el){el.scrollIntoView({behavior:"smooth",block:"center"});}
-      else{window.scrollTo({top:0,behavior:"smooth"});toast(`${todayMonthLabel}${todayDay}日の献立は登録されていません`);}
-    });
-  } else {
-    window.scrollTo({top:0,behavior:"smooth"});
-    toast(`${todayMonthLabel}の献立データはまだありません`);
-  }
-});
+/* ───────── 料理帳（献立データから料理名ごとにまとめる） ───────── */
+const LIB={main:new Map(),side:new Map(),soup:new Map(),stock:new Map()};
+function book(slot,o,mo,type){let e=LIB[slot].get(o.title);if(!e){e={slot,title:o.title,sub:o.sub||"",ing:o.ing,steps:o.steps,tip:o.tip||"",type,months:new Set(),isNew:!!o.n};LIB[slot].set(o.title,e)}e.months.add(mo);return e}
+MONTHS.forEach((mk,i)=>{recipesByMonth[mk].forEach(r=>SLOTS.forEach(s=>book(s,r[s],i+1,r.type)));(stockByMonth[mk]||[]).forEach(o=>{const e=book("stock",{...o,title:o.name},i+1);e.keep=o.keep})});
+extraDishes.forEach(o=>o.months.forEach(m=>book(o.slot,o,parseInt(m,10),o.type)));
+const ALL=Object.values(LIB).flatMap(m=>[...m.values()]);
+const find=(slot,t)=>LIB[slot]&&LIB[slot].get(t);
+const slotOf=t=>[...SLOTS,"stock"].find(s=>LIB[s].has(t));
 
-// 月セレクター
-$("monthSel").innerHTML=MONTHS.map((m,i)=>`<button class="msel-btn ${i===0?'active':''}" data-m="${m}">${m}</button>`).join("");
-$("monthSel").addEventListener("click",e=>{const b=e.target.closest(".msel-btn");if(!b)return;
-  document.querySelectorAll(".msel-btn").forEach(x=>x.classList.remove("active"));
-  b.classList.add("active");curMonth=b.dataset.m;renderMonth();});
+/* ───────── 記録（この端末に保存）。以前の版の記録も引き継ぐ ───────── */
+const KEY="yushoku_goyomi",OLD=k=>{try{return JSON.parse(localStorage.getItem("dinner_2026_"+k))||{}}catch(e){return{}}};
+const blank=()=>({v:3,people:2,plan:{},made:{},fav:{},memo:{},bought:{},extra:[]});
+let S=blank();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function fromOld(){
+  const S0=blank(),at=(id,slot)=>{const m=id.match(/^(\d+月)-(\d+)$/);if(!m)return"";const r=(recipesByMonth[m[1]]||[]).find(x=>x.d===+m[2]);return replacedDishes[id+"-"+slot]||(r?r[slot].title:"")};
+  const mades=OLD("made");Object.keys(mades).forEach(k=>{const m=k.match(/^(\d+)月-(\d+)(?:-(main|side|soup))?$/);if(!m)return;
+    (m[3]?[m[3]]:SLOTS).forEach(s=>{const t=at(m[1]+"月-"+m[2],s);if(t){const d=day(2026,m[1]-1,+m[2]);(S0.made[t]=S0.made[t]||[]).push(d<=TODAY?iso(d):"")}})});
+  Object.keys(OLD("fav")).forEach(k=>{const t=at(k,"main");if(t)S0.fav[t]=1});
+  const n=OLD("notes");Object.keys(n).forEach(k=>{const t=at(k,"main");if(t&&String(n[k]).trim())S0.memo[t]=(S0.memo[t]?S0.memo[t]+"\n":"")+n[k]});
+  return S0}
+function load(){let j=null;try{j=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  S=j&&j.v===3?Object.assign(blank(),j):fromOld();
+  const lim=iso(add(TODAY,-30)),old=iso(add(TODAY,-400));Object.keys(S.bought).forEach(k=>{if(k.slice(0,10)<lim)delete S.bought[k]});Object.keys(S.plan).forEach(k=>{if(k<old)delete S.plan[k]});save()}
+load();
 
-// ===== 買い物リストをレシピの材料から自動生成（日曜始まりの週ごとに集計）=====
-// 手書きの固定データ(shoppingByMonth)はレシピと不一致で漏れ(例:すだち)が出ていたため、
-// レシピの材料を毎回集計する方式へ変更。常備の調味料等は除外し、同名食材は分量を合算する。
+/* ───────── その日の献立 ───────── */
+function baseOf(d){let m=d.getMonth()+1,n=d.getDate();if(m===2&&n===29)n=20;return recipesByMonth[m+"月"].find(r=>r.d===n)}
+function menu(d){const b=baseOf(d),p=S.plan[iso(d)]||{},o={};
+  SLOTS.forEach(s=>{const base={slot:s,type:b.type,sub:"",tip:"",...b[s]};
+    if(p[s]===null)o[s]={...base,off:1,changed:1};else if(p[s]&&p[s]!==base.title&&find(s,p[s]))o[s]={...find(s,p[s]),changed:1};else o[s]=base});return o}
+function setPlan(d,slot,v){const k=iso(d),p=S.plan[k]=S.plan[k]||{};if(v===undefined||v===baseOf(d)[slot].title)delete p[slot];else p[slot]=v;if(!Object.keys(p).length)delete S.plan[k];save()}
+const madeOn=(t,d)=>(S.made[t]||[]).includes(iso(d));
+function toggleMade(t,d){const k=iso(d),a=S.made[t]=S.made[t]||[],i=a.indexOf(k);if(i<0)a.push(k);else a.splice(i,1);if(!a.length)delete S.made[t];save();return i<0}
+const lastMade=t=>{const a=(S.made[t]||[]).filter(Boolean).sort();return a[a.length-1]||""};
+const TYPE={main:"肉など",fish:"魚",veg:"野菜・豆腐"};
+
+/* ───────── お知らせ ───────── */
+let toastT;
+function toast(msg,undo){const t=$("toast");t.innerHTML="<span>"+esc(msg)+"</span>"+(undo?"<button>元に戻す</button>":"");
+  try{if(t.matches(":popover-open"))t.hidePopover();t.showPopover()}catch(e){t.classList.add("show")}
+  const hide=()=>{try{t.hidePopover()}catch(e){}t.classList.remove("show")};
+  if(undo)t.querySelector("button").onclick=()=>{hide();undo()};clearTimeout(toastT);toastT=setTimeout(hide,undo?6000:2400)}
+async function send(text,done){if(navigator.share){try{await navigator.share({text});return}catch(e){if(e.name==="AbortError")return}}
+  try{await navigator.clipboard.writeText(text);toast(done||"コピーしました")}catch(e){openText(text)}}
+function openText(text){openSheet("コピーしてください",'<textarea class="field" rows="14" readonly>'+esc(text)+"</textarea>",1);$("shB").querySelector("textarea").select()}
+
+/* ───────── きょう ───────── */
+let cur=TODAY;
+function koyomi(d){const f=fest(d);let n=1;while(!sekkiOf(add(d,n)))n++;const nx=add(d,n),b=(()=>{let i=0;while(!sekkiOf(add(d,-i)))i++;return sekkiOf(add(d,-i))})();
+  return(f.length?"<b>"+f.join("・")+"</b>　":b+"のころ　")+"次の節気は"+sekkiOf(nx)+"（"+md(nx)+"）"}
+// 縦書きの料理名は、なるべく1行に収まる大きさにする。長い名前だけ2行に分ける
+function nameSize(t,s){const H=innerHeight<=760&&innerWidth<900?204:226,max=s==="main"?32:23,min=s==="main"?22:18.5,one=H/t.length/1.03;return one>=min?Math.min(max,Math.floor(one*2)/2):Math.min(s==="main"?26:20,Math.floor(H/Math.ceil(t.length/2+1)))}
+function pageHTML(d){const m=menu(d),diff=Math.round((d-TODAY)/864e5),allOff=SLOTS.every(s=>m[s].off);
+  const rel=diff===0?"今日":diff===1?"明日":diff===-1?"昨日":diff>0?diff+"日後":-diff+"日前";
+  return`<div class="date"><span class="v">${kan(d.getMonth()+1)}月</span><span class="n">${d.getDate()}</span><span class="v">${WD[d.getDay()]}曜日</span></div>
+  <p class="koyomi">${koyomi(d)}</p>
+  <div class="jump"><button data-go="-1">前の日</button><button data-go="0" ${diff?"":"disabled"}>${diff?rel+"　今日に戻る":"今日"}</button><button data-go="1">次の日</button></div>
+  <div class="shina">${SLOTS.map(s=>{const x=m[s];return`<button class="${s}${x.off?" off":""}" data-open="${s}" aria-label="${ROLE[s]} ${esc(x.title)}の作り方へ"><span class="role">${ROLE[s]}</span><span class="name" style="font-size:${nameSize(x.title,s)}px">${esc(x.title)}</span><span class="t">${x.off?"作らない":timeTxt(timeOf(x),1)}${!x.off&&madeOn(x.title,d)?"<i>作った</i>":x.changed&&!x.off?"<i>変更</i>":""}</span></button>`}).join("")}</div>
+  <div class="act"><button class="btn main" data-cook ${allOff?"disabled":""}>作り方を見る</button><button class="btn" data-swap>料理を替える</button></div>`}
+function jump(id){const e=$(id);if(e)e.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"})}
+function renderToday(tear){renderPage(tear);drawCooking()}
+function renderPage(tear){const st=$("stage"),old=st.firstElementChild;const p=document.createElement("article");p.className="page "+tone(cur);p.innerHTML=pageHTML(cur);
+  st.querySelectorAll(".torn").forEach(x=>x.remove());
+  if(tear&&old&&!old.classList.contains("torn")){old.classList.add("torn");old.setAttribute("aria-hidden","true");old.inert=true;st.prepend(p);old.addEventListener("animationend",()=>old.remove());setTimeout(()=>old.remove(),700)}else st.replaceChildren(p);
+  $("app").className=tone(cur);
+  $("next").innerHTML=`<h2>このあとの6日</h2>`+[1,2,3,4,5,6].map(i=>rowHTML(add(cur,i),i===1&&cur===TODAY?"":"")).join("")+`<p style="margin-top:14px"><button class="link" data-share>この日の献立を送る</button></p>`}
+function rowHTML(d,cls){const m=menu(d),n=SLOTS.filter(s=>madeOn(m[s].title,d)).length,f=fest(d),ch=SLOTS.some(s=>m[s].changed);
+  const nm=s=>m[s].off?"":esc(m[s].title);
+  return`<button class="row ${tone(d)} ${cls||""}" data-day="${iso(d)}"><span class="d">${d.getDate()}<small>${WD[d.getDay()]}</small></span><span><span class="m">${nm("main")||"主菜なし"}</span><span class="s">${[nm("side"),nm("soup")].filter(Boolean).join("、")}</span></span><span class="f">${f.length?'<span class="fest">'+f[0]+"</span><br>":""}${n?"<b>"+n+"品作った</b>":ch?"変更あり":""}</span></button>`}
+function goDay(d,tear){cur=d;renderToday(tear)}
+$("stage").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.go!=null){const n=+b.dataset.go;goDay(n?add(cur,n):TODAY,n>0)}
+  else if(b.dataset.open){if(menu(cur)[b.dataset.open].off)openSwap(cur,b.dataset.open);else jump("rc-"+b.dataset.open)}else if("cook"in b.dataset)jump("cooking");else if("swap"in b.dataset)openSwap(cur,"main")});
+let tx=null,ty;$("stage").addEventListener("touchstart",e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+$("stage").addEventListener("touchend",e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.8)goDay(add(cur,dx<0?1:-1),dx<0)},{passive:true});
+const dayText=d=>{const m=menu(d);return mdw(d)+"の夕食\n"+SLOTS.filter(s=>!m[s].off).map(s=>ROLE[s]+"　"+m[s].title).join("\n")};
+document.addEventListener("click",e=>{const r=e.target.closest("[data-day]");if(r){cur=fromIso(r.dataset.day);show("today");scrollTo(0,0)}if(e.target.closest("[data-share]"))send(dayText(cur),"献立をコピーしました")});
+
+/* ───────── シート ───────── */
+let lockY=0,openN=0;
+function lock(on){const b=document.body.style;if(on){if(openN++)return;lockY=scrollY;b.position="fixed";b.top=-lockY+"px";b.width="100%"}else{if(--openN)return;b.position=b.top=b.width="";scrollTo(0,lockY)}}
+function openDlg(id){const d=$(id);if(!d.open){d.showModal();lock(1)}}
+["sheet"].forEach(id=>{const d=$(id);d.addEventListener("close",()=>{lock(0);refresh()});d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-close]"))d.close()})});
+let ctx={};// いま開いているシートの情報
+function openSheet(title,html,short,toneCls){$("shT").textContent=title;$("shB").innerHTML=html;$("shB").scrollTop=0;$("shTabs").hidden=true;$("sheet").className="sheet "+(short?"short ":"")+(toneCls??$("app").className);openDlg("sheet")}
+
+const stepHTML=t=>esc(t).replace(/\d+(?:[〜～]\d+)?(?:時間|分半|分|秒)(?:\d+秒)?/g,m=>{const x=secs(m)[0];return x&&x.s>=20?`<button class="tm" data-tm="${x.s}" aria-label="${m}のタイマーを動かす">${m}</button>`:m});
+function recipeHTML(x,d){const k=S.people/2,dates=(S.made[x.title]||[]).filter(Boolean).sort(),cnt=(S.made[x.title]||[]).length,mid="memo-"+x.slot;
+  return`<article class="rc" id="rc-${d?x.slot:"one"}" data-slot="${x.slot}" data-t="${esc(x.title)}" ${d?`data-date="${iso(d)}"`:""}>${d?`<span class="rl">${ROLE[x.slot]}</span>`:""}<h3 class="t">${esc(x.title)}</h3><p class="meta">${timeTxt(timeOf(x))}${x.keep?"、"+esc(x.keep):""}${cnt?"、これまでに"+cnt+"回"+(dates.length?"（最後は"+md(fromIso(dates[dates.length-1]))+"）":""):""}</p>
+  ${S.memo[x.title]?`<p class="warn" style="margin:0 0 12px;font-weight:400;white-space:pre-wrap">${esc(S.memo[x.title])}</p>`:""}
+  <h4 style="margin-top:0">材料（${x.slot==="stock"?"作りやすい分量":S.people+"人分"}）</h4><ul class="ing">${x.ing.map(i=>{const p=parseIng(i);return`<li><span>${esc(p.n)}</span><span>${esc(x.slot==="stock"?p.q:scaleQ(p.q,k))}</span></li>`}).join("")}</ul>
+  <h4>作り方</h4><ol class="how">${x.steps.map((s,i)=>`<li><span class="no">${i+1}</span><span>${stepHTML(s)}</span></li>`).join("")}</ol>${k!==1&&x.slot!=="stock"?'<p class="note" style="margin-top:8px">時間と、手順の中の分量は2人分の目安です。量に合わせて様子を見てください。</p>':""}
+  ${x.ing.some(i=>i.includes("はちみつ"))?'<p class="warn">はちみつが入ります。1歳未満の赤ちゃんには与えないでください。</p>':""}
+  ${x.tip?`<p class="tip">${esc(x.tip)}</p>`:""}
+  <div class="line">${d?`<button class="btn small${madeOn(x.title,d)?" on":""}" data-made>${madeOn(x.title,d)?"作った":"作ったら押す"}</button>`:""}<button class="btn small${S.fav[x.title]?" on":""}" data-fav aria-pressed="${!!S.fav[x.title]}">お気に入り</button>${d?`<button class="btn small" data-toswap>入れ替える</button>`:""}</div>
+  <details style="margin-top:8px"><summary class="link" style="cursor:pointer;display:flex;align-items:center">${S.memo[x.title]?"メモを直す":"メモを書く"}</summary><textarea class="field memo" id="${mid}" aria-label="この料理のメモ" rows="3" placeholder="例：醤油は大さじ1で十分。さわらで代用した">${esc(S.memo[x.title]||"")}</textarea></details>
+  ${d||x.slot==="stock"?"":`<h4>献立に入れる</h4><div class="pick">${[0,1,2,3,4,5,6].map(i=>{const q=add(TODAY,i);return`<button data-put="${iso(q)}">${i===0?"今日":i===1?"明日":q.getDate()+"日（"+WD[q.getDay()]+"）"}</button>`}).join("")}</div>`}</article>`}
+function drawCooking(){const m=menu(cur),L=SLOTS.filter(s=>!m[s].off);
+  $("cooking").hidden=!L.length;$("cooking").innerHTML=`<div class="ckh"><h2>この日の作り方</h2><button class="btn small${wantWake?" on":""}" data-wake aria-pressed="${wantWake}">画面を消さない</button><p class="note">下線の時間を押すと、タイマーが動きます。</p></div>`+L.map(s=>recipeHTML(m[s],cur)).join("")}
+// レシピの中のボタン（きょうの画面と、料理帳のシートで共通）
+function recipeAct(e){const b=e.target.closest("button"),A=e.target.closest(".rc");if(!b||!A)return false;const D=b.dataset,t=A.dataset.t,slot=A.dataset.slot,d=A.dataset.date?fromIso(A.dataset.date):null;
+  if(D.tm)startTimer(t,b.textContent,+D.tm);
+  else if("made"in D){const on=toggleMade(t,d);b.classList.toggle("on",on);b.textContent=on?"作った":"作ったら押す";toast(on?"記録しました":"記録を取り消しました");if(view==="today")renderPage()}
+  else if("fav"in D){if(S.fav[t])delete S.fav[t];else S.fav[t]=1;save();const on=!!S.fav[t];b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);toast(on?"お気に入りに入れました":"お気に入りから外しました")}
+  else if("toswap"in D)openSwap(d,slot);
+  else if(D.put){const q=fromIso(D.put),old=(S.plan[D.put]||{})[slot];setPlan(q,slot,t);$("sheet").close();toast(mdw(q)+"の"+ROLE[slot]+"にしました",()=>{setPlan(q,slot,old);refresh()})}
+  else return false;return true}
+document.addEventListener("input",e=>{if(e.target.classList.contains("memo")){const t=e.target.closest(".rc").dataset.t,v=e.target.value;if(v.trim())S.memo[t]=v;else delete S.memo[t];save()}});
+$("cooking").addEventListener("click",async e=>{if(recipeAct(e))return;const w=e.target.closest("[data-wake]");if(w){const on=!wantWake,ok=await keepAwake(on);if(!ok){wantWake=false;toast("この端末では使えません。画面の自動ロックを長めにしてください");return}w.classList.toggle("on",on);w.setAttribute("aria-pressed",on);toast(on?"画面を点けたままにします":"元に戻しました")}});
+function openDish(slot,t){const x=find(slot,t);ctx={x,slot};openSheet(ROLE[slot],recipeHTML(x),0)}
+$("shTabs").addEventListener("click",e=>{const b=e.target.closest("[data-slot]");if(!b)return;ctx.slot=b.dataset.slot;if(ctx.swap){ctx.q="";ctx.f="";ctx.n=12;drawSwap()}$("shB").scrollTop=0});
+$("shB").addEventListener("input",e=>{if(e.target.id==="sq"){ctx.q=e.target.value;ctx.n=12;swapList()}});
+$("shB").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||recipeAct(e))return;const D=b.dataset;
+  if(D.take!=null)swapTo(D.take);
+  else if("off"in D)swapTo(null);
+  else if("reset"in D){const d=ctx.d,k=iso(d),old=S.plan[k];delete S.plan[k];save();drawSwap();toast("元の献立に戻しました",()=>{S.plan[k]=old;save();if($("sheet").open&&ctx.swap)drawSwap();refresh()})}
+  else if("next"in D)carry();
+  else if("moreswap"in D){ctx.n+=12;swapList()}
+  else if(D.sf!=null){ctx.f=ctx.f===D.sf?"":D.sf;ctx.n=12;$("shB").querySelectorAll("[data-sf]").forEach(z=>z.setAttribute("aria-pressed",z.dataset.sf===ctx.f));swapList()}
+  else if(D.ppl){S.people=Math.min(8,Math.max(1,S.people+ +D.ppl));save();$("ppl").textContent=S.people+"人分"}
+  else if("bk"in D){send(JSON.stringify(S),"記録をコピーしました。メモ帳などに貼り付けて保存してください")}
+  else if("rs"in D)restore($("bkIn").value)});
+
+/* 入れ替え */
+function openSwap(d,slot){ctx={d,slot,swap:1,q:"",f:"",n:12};openSheet(mdw(d)+"を入れ替える","",0,tone(d));drawSwap()}
+function drawSwap(){const m=menu(ctx.d),x=m[ctx.slot];$("shTabs").hidden=false;$("shTabs").innerHTML=SLOTS.map(s=>`<button role="tab" data-slot="${s}" aria-selected="${s===ctx.slot}">${ROLE[s]}<b>${m[s].off?"作らない":esc(m[s].title)}</b></button>`).join("");
+  const fs=(ctx.slot==="main"?[["fish","魚"],["main","肉など"],["veg","野菜・豆腐"]]:[]).concat([["q","20分以内"],["fav","お気に入り"]]);
+  $("shB").innerHTML=`<div class="line"><button class="btn small" data-off ${x.off?"disabled":""}>${ROLE[ctx.slot]}は作らない</button><button class="btn small" data-next>翌日と入れ替える</button>${S.plan[iso(ctx.d)]?'<button class="btn small" data-reset>元の献立に戻す</button>':""}</div>
+  <label class="lbl" for="sq" style="display:block;margin-top:20px">代わりの${ROLE[ctx.slot]}を選ぶ</label><input id="sq" class="field" type="search" placeholder="使いたい食材（例：大根 豚）" autocomplete="off" value="${esc(ctx.q)}"><div class="pick roll" style="margin-block:10px 8px">${fs.map(([k,n])=>`<button data-sf="${k}" aria-pressed="${k===ctx.f}">${n}</button>`).join("")}</div><div id="swl"></div>`;swapList()}
+function swapList(){const mo=ctx.d.getMonth()+1,near=new Set();for(let i=-6;i<=6;i++)near.add(menu(add(ctx.d,i))[ctx.slot].title);
+  const ts=terms(ctx.q),seed=ctx.d.getDate()*7+mo;let L=[...LIB[ctx.slot].values()].filter(x=>!near.has(x.title)&&!/^〆/.test(x.title));
+  if(ctx.f==="q")L=L.filter(x=>{const t=timeOf(x);return t.act<=20&&!t.wait});else if(ctx.f==="fav")L=L.filter(x=>S.fav[x.title]);else if(ctx.f)L=L.filter(x=>x.type===ctx.f);
+  const h=t=>{let v=seed;for(const c of t)v=(v*31+c.charCodeAt(0))%997;return v/997};
+  L=L.map(x=>{const hit=ts.filter(t=>has(x,t)).length,lm=lastMade(x.title);const dm=Math.min(...[...x.months].map(q=>Math.min(Math.abs(q-mo),12-Math.abs(q-mo))));return{x,hit,dm,sc:hit*10-dm*2+(S.fav[x.title]?1.5:0)-(lm&&(ctx.d-fromIso(lm))/864e5<21?3:0)+h(x.title)}}).filter(o=>ts.length?o.hit:(ctx.f==="fav"||o.dm<=1)).sort((a,b)=>b.sc-a.sc);
+  $("swl").innerHTML=L.slice(0,ctx.n).map(({x})=>`<button class="row dish" style="grid-template-columns:1fr auto" data-take="${esc(x.title)}"><span><span class="m">${esc(x.title)}</span><span class="s">${mainIng(x)}</span></span><span class="f">${timeTxt(timeOf(x),1)}${S.fav[x.title]?"<br><b>お気に入り</b>":""}</span></button>`).join("")+(L.length>ctx.n?'<button class="btn more" data-moreswap>ほかの候補も見る</button>':"")||'<p class="empty">合う料理がありません。食材を減らすか、絞り込みを外してください。</p>'}
+function swapTo(t){const d=ctx.d,s=ctx.slot,k=iso(d),old=S.plan[k]?JSON.parse(JSON.stringify(S.plan[k])):null;setPlan(d,s,t);$("sheet").close();
+  toast(t===null?ROLE[s]+"を外しました":t+"に入れ替えました",()=>{if(old)S.plan[k]=old;else delete S.plan[k];save();refresh()})}
+function carry(){const d=ctx.d,n=add(d,1),a=iso(d),b=iso(n),keep=JSON.stringify([S.plan[a]||null,S.plan[b]||null]),A=menu(d),B=menu(n);
+  SLOTS.forEach(s=>{setPlan(d,s,B[s].off?null:B[s].title);setPlan(n,s,A[s].off?null:A[s].title)});$("sheet").close();
+  toast(md(n)+"の献立と入れ替えました",()=>{const[p,q]=JSON.parse(keep);if(p)S.plan[a]=p;else delete S.plan[a];if(q)S.plan[b]=q;else delete S.plan[b];save();refresh()})}
+
+/* ───────── こよみ ───────── */
+let mon=day(TODAY.getFullYear(),TODAY.getMonth(),1);
+function renderCal(){const y=mon.getFullYear(),m=mon.getMonth(),n=new Date(y,m+1,0).getDate();$("app").className="";
+  $("v-calendar").innerHTML=`<div class="head"><div class="w"><div class="mon"><button class="btn" data-m="-1" aria-label="前の月">‹</button><h2><small>${y}年</small>${m+1}月</h2><button class="btn" data-m="1" aria-label="次の月">›</button></div>
+  <p class="shun">旬　${shunByMonth[(m+1)+"月"].map(s=>`<button data-find="${esc(s)}">${esc(s)}</button>`).join("")}</p></div></div>
+  <div class="w" style="padding-inline:0"><div class="sheetlist month">${'<span class="pad"></span>'.repeat(innerWidth>=900?mon.getDay():0)}${Array.from({length:n},(_,i)=>{const d=day(y,m,i+1);return rowHTML(d,iso(d)===iso(TODAY)?"now":"")}).join("")}</div></div>`}
+$("v-calendar").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.m){mon=day(mon.getFullYear(),mon.getMonth()+ +b.dataset.m,1);renderCal();scrollTo(0,0)}if(b.dataset.find){$("q").value=b.dataset.find;fl={slot:"",more:""};show("dishes");scrollTo(0,0)}});
+
+/* ───────── 買い物 ───────── */
 const SHOP_EXCLUDE=new Set(["塩","こしょう","黒こしょう","粗びき黒こしょう","白こしょう","胡椒","塩こしょう","塩・こしょう","粗塩","岩塩","醤油","しょうゆ","薄口醤油","濃口醤油","うすくち醤油","みりん","本みりん","砂糖","きび砂糖","三温糖","上白糖","酒","料理酒","日本酒","白ワイン","酢","米酢","穀物酢","すし酢","黒酢","みそ","味噌","合わせみそ","赤みそ","白みそ","だし","だし汁","出汁","和風だし","顆粒だし","ほんだし","かつおだし","昆布だし","コンソメ","顆粒コンソメ","コンソメキューブ","鶏がらスープの素","鶏ガラスープの素","鶏がらスープ","鶏ガラスープ","鶏がらだし","鶏ガラだし","ガラスープ","中華だし","創味シャンタン","油","サラダ油","ごま油","太白ごま油","オリーブオイル","オリーブ油","米油","ラー油","片栗粉","水溶き片栗粉","小麦粉","薄力粉","強力粉","米粉","パン粉","天ぷら粉","水","湯","お湯","熱湯","氷水","マヨネーズ","マヨ","ケチャップ","ソース","中濃ソース","ウスターソース","とんかつソース","オイスターソース","めんつゆ","白だし","ポン酢","ぽん酢","豆板醤","甜麺醤","テンメンジャン","コチュジャン","はちみつ","蜂蜜","メープルシロップ","塩麹","しょうゆ麹","かつお節","削り節","青のり","焼きのり","のり","刻みのり","味付けのり","白ごま","黒ごま","すりごま","いりごま","炒りごま","ごま","金ごま","七味","七味唐辛子","一味","一味唐辛子","唐辛子","鷹の爪","粉山椒","山椒","わさび","からし","練りからし","粒マスタード","マスタード","バター","有塩バター","無塩バター","粉チーズ","カレー粉","カレールウ","ルウ","ローリエ","ナツメグ","ドレッシング","ナンプラー","オイスター","ゆず胡椒","柚子胡椒","重曹","ベーキングパウダー","ゼラチン","粉ゼラチン","スープの素","味の素","うま味調味料","顆粒和風だし","顆粒鶏がらスープ","焼肉のたれ","焼き肉のたれ","付属のたれ","たれ","かえし","ごまだれ","天つゆ","おろしにんにく","おろししょうが","バジル","オレガノ","乾燥パセリ","クミン","チリパウダー","薬味","お好みで","好みで","ごはん","ご飯","温かいごはん","温かいご飯","白ごはん","白ご飯","ライス","青じそドレッシング","冷水","揚げ油","サラダ油(揚げ用)","だしの素","だしパック","顆粒だしの素","お好みソース","お好み焼きソース","中濃ソース","西京みそ","西京味噌","サフラン","ターメリック","たで酢","割り下","めんつゆ(2倍濃縮)","めんつゆ(3倍濃縮)","冷や水","氷","バニラエッセンス","ナツメグパウダー"]);
 const MEAT_KW=["鶏","豚","牛","ひき肉","挽き肉","合いびき","合い挽き","ハム","ベーコン","ソーセージ","ウインナー","ささみ","手羽","レバー","ラム","鴨","スパム","焼豚","チャーシュー","ミンチ"];
 const FISH_KW=["魚","鮭","さけ","サーモン","鯖","さば","ぶり","ブリ","はまち","あじ","鯵","アジ","いわし","鰯","さんま","秋刀魚","鰆","さわら","たら","鱈","かれい","カレイ","ひらめ","ほっけ","きす","キス","いさき","イサキ","かます","金目","きんめ","鯛","たい","すずき","スズキ","かつお","鰹","まぐろ","鮪","ツナ","刺身","えび","海老","エビ","いか","イカ","烏賊","たこ","タコ","蛸","あさり","しじみ","はまぐり","ほたて","帆立","牡蠣","かき","うなぎ","鰻","あなご","穴子","しらす","ちりめん","明太","たらこ","いくら","かに","蟹","うに","雲丹","貝柱","ホタルイカ","ししゃも","かじき","カジキ","ちくわ","かまぼこ","はんぺん","さつま揚げ","つみれ","魚肉"];
 const FISH_BLOCK=["かいわれ","貝割れ","すいか","西瓜","かきたま","かき玉","たこ焼き","えびいも","たらの芽"];
-const DAIRY=["牛乳","豆乳","生クリーム","ヨーグルト","チーズ"];
-function zenToHan(s){return s.replace(/[０-９．／]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0));}
-// splitQty は数量が数字で始まる場合しか分離しないため、「適量」「各大さじ1」「（または水）400ml」等の
-// 補足・分量表記が名前に残る。括弧内を除き、末尾の分量表記を取り除いて食材名だけにする。
-function normName(n){
-  let s=n.replace(/[（(][^）)]*[）)]/g,"");
-  s=s.replace(/[\s　]*(?:各)?(?:適量|少々|少量|ひとつまみ|一つまみ|ふたつまみ|お好みで?|適宜|適当|たっぷり)$/,"");
-  s=s.replace(/(?:各)?(?:大さじ|小さじ|カップ)[\s　]*[\d\/．.]+.*$/,"");
-  s=s.replace(/[\s　]*\d+(?:[\.．]\d+)?(?:\/\d+)?(?:ml|cc|mL|l|L|g|kg|個|本|枚|切れ|尾|杯|合|パック|袋|束|玉|片|房|株|缶|丁|かけ|滴|摘み)?$/,"");
-  s=s.replace(/[\s　]*[各約]$/,""); // 「にんにく 各1かけ」等で数量を剥がした後に残る「各/約」を除去
-  return s.trim();
-}
-function isShopExcluded(name){
-  const base=name.replace(/[（(][^）)]*[）)]/g,"").trim();
-  if(base===""||/^[—\-–~〜・、,\.\s]*$/.test(base))return true;
-  const parts=base.split(/[・、]/).map(x=>x.trim()).filter(Boolean);
-  if(parts.length&&parts.every(p=>SHOP_EXCLUDE.has(p)))return true;
-  return SHOP_EXCLUDE.has(base);
-}
-function shopCat(name){
-  if(DAIRY.some(k=>name.includes(k)))return "other";
-  if(FISH_BLOCK.some(k=>name.includes(k)))return "other";
-  if(FISH_KW.some(k=>name.includes(k)))return "fish";
-  if(MEAT_KW.some(k=>name.includes(k)))return "meat";
-  return "other";
-}
-function parseQtyNum(qty){
-  if(!qty)return null;
-  const q=zenToHan(qty).trim();
-  let m=q.match(/^(\d+)\/(\d+)\s*(.*)$/);
-  if(m)return {num:parseInt(m[1],10)/parseInt(m[2],10),unit:m[3].trim()};
-  m=q.match(/^(\d+(?:\.\d+)?)\s*(.*)$/);
-  if(m)return {num:parseFloat(m[1]),unit:m[2].trim()};
-  return null;
-}
-function fmtNum(n){return Number.isInteger(n)?String(n):String(Math.round(n*100)/100);}
-function combineQtys(list){
-  if(!list.length)return "";
-  const parsed=list.map(parseQtyNum);
-  if(list.length>1&&parsed.every(p=>p&&p.unit===parsed[0].unit)){
-    return fmtNum(parsed.reduce((a,p)=>a+p.num,0))+parsed[0].unit;
-  }
-  return [...new Set(list)].join("・");
-}
-// 1つのレシピの全材料を、カテゴリ別Map(名前→分量配列)へ集計する
-function collectInto(cats,r){
-  DISH_SLOTS.forEach(slot=>{(r[slot]&&r[slot].ing||[]).forEach(ing=>{
-    const p=splitQty(ing);
-    // 「A・B・C」のように1行に複数食材が書かれている材料は分割し、分量表記を除いて個別に集計する
-    // （括弧内に読点があるため、先に括弧内を除いてから分割する）
-    const stripped=p.name.replace(/[（(][^）)]*[）)]/g,"");
-    const parts=stripped.split(/[・、]/).map(x=>normName(x)).filter(Boolean);
-    const names=parts.length>1?parts:[normName(p.name)];
-    const qty=names.length===1?p.qty.trim():"";
-    names.forEach(name=>{
-      if(!name||isShopExcluded(name))return;
-      const map=cats[shopCat(name)];
-      if(!map.has(name))map.set(name,[]);
-      if(qty)map.get(name).push(qty);
-    });
-  });});
-}
-// 年間を通した日曜〜土曜の週を1度だけ構築する（月をまたいで7日分を集計）。
-// 各週は「木曜がある月」に属させ、月タブに重複なく割り当てる（年またぎもこれで自然に収まる）。
-let ALL_WEEKS=null;
-function buildAllWeeks(){
-  if(ALL_WEEKS)return ALL_WEEKS;
-  const weeks=new Map();
-  Object.keys(recipesByMonth).forEach(mk=>{
-    const mnum=parseInt(mk,10);if(!mnum)return;
-    recipesByMonth[mk].forEach(r=>{
-      const date=new Date(2026,mnum-1,r.d);
-      const sun=new Date(date);sun.setDate(date.getDate()-date.getDay());
-      const key=sun.getTime();
-      if(!weeks.has(key)){
-        const thu=new Date(sun);thu.setDate(sun.getDate()+4);
-        weeks.set(key,{sun,thuMonth:thu.getMonth()+1,cats:{meat:new Map(),fish:new Map(),other:new Map()}});
-      }
-      collectInto(weeks.get(key).cats,r);
-    });
-  });
-  ALL_WEEKS=weeks;return weeks;
-}
-function buildShoppingWeeks(mk){
-  const mnum=parseInt(mk,10);
-  const fmt=d=>`${d.getMonth()+1}/${d.getDate()}`;
-  const toArr=map=>[...map.entries()].map(([name,qtys])=>{const q=combineQtys(qtys);return q?name+" "+q:name;});
-  return [...buildAllWeeks().values()].filter(w=>w.thuMonth===mnum).sort((a,b)=>a.sun-b.sun).map((b,i)=>{
-    const sat=new Date(b.sun);sat.setDate(b.sun.getDate()+6);
-    return {label:`第${i+1}週`,range:`${fmt(b.sun)}〜${fmt(sat)}`,meat:toArr(b.cats.meat),fish:toArr(b.cats.fish),other:toArr(b.cats.other)};
-  });
-}
-let curShopWeeks=[];
+["昆布","乾燥わかめ","レーズン","くるみ","鍋の残りだし","ポトフの煮汁","卵焼き","冷やしただし汁","塩または天つゆ","練りごま","白すりごま","黒こしょう","割り下","赤唐辛子","五香粉","パプリカパウダー","もみじおろし","刻みのり","好みのドレッシング","ごまドレッシング","柚子こしょう"].forEach(x=>SHOP_EXCLUDE.add(x));
+const SAME={"しょうが":"生姜","おろし生姜":"生姜","おろししょうが":"生姜","おろしにんにく":"にんにく","大根おろし":"大根","にんじん":"人参","たまご":"卵","ゆで卵":"卵","溶き卵":"卵","卵黄":"卵","目玉焼き":"卵","錦糸卵":"卵","合挽き肉":"合いびき肉","豚こま切れ肉":"豚こま肉","豚バラ薄切り":"豚バラ薄切り肉","豚ロース薄切り":"豚ロース薄切り肉","ゆずの皮":"ゆず","ゆず皮":"ゆず","ゆず薄切り":"ゆず","レモン汁":"レモン","せん切りキャベツ":"キャベツ","千切りキャベツ":"キャベツ","カットトマト":"カットトマト缶","トマト缶":"カットトマト缶","デミグラス缶":"デミグラスソース缶","デミグラスソース":"デミグラスソース缶","さやえんどう":"絹さや","長ねぎの青い部分":"長ねぎ","ゆで枝豆":"枝豆","いんげん":"さやいんげん","豚バラかたまり":"豚バラかたまり肉","豚バラブロック":"豚バラかたまり肉","春雨":"緑豆春雨","バジル":"バジルの葉","麩":"焼き麩","豆乳":"無調整豆乳","パスタ":"スパゲッティ","白味噌":"白みそ"};
+const CATS=[["野菜・果物・きのこ","veg"],["肉","meat"],["魚介","fish"],["豆腐・卵・乳製品","cold"],["乾物・缶詰・その他","dry"]];
+function catOf(n){if(/缶|乾燥|春雨|あおさ|パスタ|スパゲ|うどん|そば|そうめん|中華麺|マカロニ|^米$|パン|バゲット|皮$|生地|麩|梅干|紅生姜|福神漬|らっきょう甘酢|昆布|ひじき|切り干し|レンズ豆|ビーンズ|炒り大豆|酒粕|ワイン|ソース|ザーサイ|もち|餅|くるみ|天かす|たれ/.test(n)&&!/厚揚げ/.test(n))return"dry";
+  if(/豆腐|厚揚げ|油揚げ|納豆|卵|牛乳|豆乳|チーズ|ヨーグルト|生クリーム|こんにゃく|しらたき|水煮大豆|キムチ/.test(n))return"cold";
+  if(/えび|海老/.test(n)===false&&/かいわれ|さやえんどう|しいたけ|きぬさや/.test(n))return"veg";
+  if(!FISH_BLOCK.some(k=>n.includes(k))&&(FISH_KW.some(k=>n.includes(k))||/じゃこ|もずく|うなぎ|あゆ|だこ|かんぱち/.test(n)))return"fish";
+  if(MEAT_KW.some(k=>n.includes(k)))return"meat";return"veg"}
+let shop={from:0,days:3};
+// 店で買う単位に切り上げる（0.8束 → 1束）
+function buyNum(v,u,p){if(p||/^(g|ml|cc|kg|cm)$/i.test(u))return fmt(v,u);if(v<=.5&&FR.some(f=>Math.abs(f[0]-v)<.012))return fmt(v,u);return fmt(Math.ceil(v*2-.02)/2,u)}
+function addQ(list){ // 同じ単位は足し、違う単位は並べる
+  const sum=new Map(),etc=new Set();list.forEach(q=>{const m=q.replace(/（[^）]*）/g,"").replace(/^約/,"").match(/^(大さじ|小さじ)?(?:(\d+)と)?(\d+)(?:\/(\d+))?((?:\.\d+)?)(.*)$/);
+    if(!m){if(q)etc.add(q);return}let v=m[4]?+m[3]/+m[4]:parseFloat(m[3]+m[5]);if(m[2])v+=+m[2];const u=(m[1]||"")+"|"+m[6].replace(/分$/,"");sum.set(u,(sum.get(u)||0)+v)});
+  const a=[...sum].map(([u,v])=>{const[p,s]=u.split("|");return p+buyNum(v,s,p)+s});return a.length?a.join("＋"):[...etc].filter(x=>!/適量|少々/.test(x)).join("、")}
+function shopData(){const start=add(TODAY,shop.from),it=new Map(),pantry=new Set(),k=S.people/2,days=[];
+  for(let i=0;i<shop.days;i++){const d=add(start,i),m=menu(d);days.push(d);SLOTS.forEach(s=>{if(m[s].off)return;m[s].ing.forEach(raw=>{const p=parseIng(raw),nm=p.n.replace(/（[^）]*）/g,"").trim(),alt=nm.split(/\s*(?:または|or)\s*/)[0];
+    const names=alt.split(/[・、]/).map(z=>z.trim()).filter(Boolean);
+    names.forEach(n0=>{let n=n0.replace(/\s+.*$/,"");if(SHOP_EXCLUDE.has(n)){if(!/^(水|湯|お湯|冷水|塩|こしょう|塩こしょう|だし汁|砂糖|醤油|みりん|酒|溶き卵)$/.test(n))pantry.add(n);return}
+      const conv=SAME[n];n=conv||n;const e=it.get(n)||it.set(n,{n,use:[]}).get(n);const raw2=scaleQ(p.q.replace(/^各/,""),k);
+      const q=conv&&/生姜|にんにく|大根|レモン|ゆず|キャベツ/.test(n)&&/大さじ|小さじ|g|ml/.test(raw2)?"":conv&&n==="卵"?raw2.replace(/枚分?|個分/,"個"):raw2;e.use.push({k:iso(d)+"|"+n,q,dish:m[s].title,d})})})})}
+  return{start,days,items:[...it.values()],pantry:[...pantry]}}
+const need=e=>{const left=e.use.filter(u=>!S.bought[u.k]);return addQ((left.length?left:e.use).map(u=>u.q))};
+const isDone=e=>e.use.every(u=>S.bought[u.k]);
+function renderShop(){$("app").className="";const D=shopData(),sun=(7-TODAY.getDay())%7||7,end=D.days[D.days.length-1];
+  const itm=e=>`<li><button class="it" data-it="${esc(e.n)}" aria-pressed="${isDone(e)}"><span class="bx"><svg viewBox="0 0 16 16"><path d="M2 8.500l4 4L14 4"/></svg></span><span class="nm">${esc(e.n)}<small>${esc([...new Set(e.use.map(u=>u.dish))].join("、"))}</small></span><span class="q">${esc(need(e))}</span></button></li>`;
+  const left=D.items.filter(e=>!isDone(e)).length+S.extra.filter(x=>!x.done).length;
+  $("v-shopping").innerHTML=`<div class="head"><div class="w"><div class="line"><div class="pick">${[[0,"今日から"],[1,"明日から"],[sun,"日曜から"]].filter((x,i,a)=>i<2||x[0]>1).map(([v,n])=>`<button data-from="${v}" aria-pressed="${shop.from===v}">${n}</button>`).join("")}</div>
+  <div class="step"><button data-n="-1" aria-label="日数を減らす">−</button><output>${shop.days}日分</output><button data-n="1" aria-label="日数を増やす">＋</button></div><div class="step"><button data-p="-1" aria-label="人数を減らす">−</button><output>${S.people}人分</output><button data-p="1" aria-label="人数を増やす">＋</button></div></div>
+  <p class="range"><b>${mdw(D.start)}${shop.days>1?"〜"+mdw(end):""}</b><span>残り${left}品</span></p></div></div>
+  <div class="w"><div class="cats">${CATS.map(([t,c])=>{const L=D.items.filter(e=>catOf(e.n)===c).sort((a,b)=>isDone(a)-isDone(b));return L.length?`<section class="cat"><h3>${t}</h3><ul>${L.map(itm).join("")}</ul></section>`:""}).join("")}
+  <section class="cat"><h3>献立以外で買うもの</h3><ul>${S.extra.map((x,i)=>`<li><button class="it" data-ex="${i}" aria-pressed="${!!x.done}"><span class="bx"><svg viewBox="0 0 16 16"><path d="M2 8.500l4 4L14 4"/></svg></span><span class="nm">${esc(x.t)}</span></button></li>`).join("")}</ul><form class="add" id="exF"><input class="field" id="exI" placeholder="例：牛乳、ティッシュ" aria-label="買うものを追加" autocomplete="off"><button class="btn small">追加</button></form>${S.extra.some(x=>x.done)?'<button class="link" data-clr>買ったものを消す</button>':""}</section>
+  ${D.pantry.length?`<section class="cat"><details class="pantry"><summary>家にあるか確かめるもの（${D.pantry.length}）</summary><p>${D.pantry.map(esc).join("、")}</p></details></section>`:""}</div></div>
+  <div class="bar"><div class="w"><button class="btn main" data-sendlist>残りの買い物を送る</button></div></div>`}
+$("v-shopping").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const D=b.dataset;
+  if(D.from!=null){shop.from=+D.from}else if(D.n)shop.days=Math.min(7,Math.max(1,shop.days+ +D.n));else if(D.p){S.people=Math.min(8,Math.max(1,S.people+ +D.p));save()}
+  else if(D.it){const x=shopData().items.find(z=>z.n===D.it),on=!isDone(x);x.use.forEach(u=>{if(on)S.bought[u.k]=1;else delete S.bought[u.k]});save();b.setAttribute("aria-pressed",on);const o=$("v-shopping").querySelector(".head p");const A=shopData();o.lastChild.textContent="残り"+(A.items.filter(z=>!isDone(z)).length+S.extra.filter(z=>!z.done).length)+"品";return}
+  else if(D.ex!=null){const x=S.extra[D.ex];x.done=!x.done;save()}
+  else if("clr"in D){S.extra=S.extra.filter(x=>!x.done);save()}
+  else if("sendlist"in D){const A=shopData(),L=[];CATS.forEach(([t,c])=>{const q=A.items.filter(z=>catOf(z.n)===c&&!isDone(z));if(q.length)L.push("【"+t+"】",...q.map(z=>(z.n+" "+need(z)).trim()))});const ex=S.extra.filter(x=>!x.done);if(ex.length)L.push("【そのほか】",...ex.map(x=>x.t));return L.length?send(L.join("\n"),"買い物リストをコピーしました"):toast("買うものは残っていません")}
+  else return;renderShop()});
+$("v-shopping").addEventListener("submit",e=>{e.preventDefault();const v=$("exI").value.trim();if(!v)return;v.split(/[、,\n]/).map(x=>x.trim()).filter(Boolean).forEach(t=>S.extra.push({t}));save();renderShop();$("exI").focus()});
 
-function renderMonth(){
-  const recipes=recipesByMonth[curMonth];
-  const shun=shunByMonth[curMonth];
-  const shopping=curShopWeeks=buildShoppingWeeks(curMonth);
-  $("shunTitle").textContent=`${curMonth}の旬食材`;
-  $("kondateTitle").textContent=`${curMonth}の夕食献立`;
-  $("shunChips").innerHTML=shun.map(s=>`<span class="chip">${s}</span>`).join("");
-  // 献立カレンダー
-  const madeMap=getMap(MADE_KEY),favMap=getMap(FAV_KEY),noteMap=getMap(NOTE_KEY);
-  $("calendar").innerHTML=recipes.map((r,i)=>{
-    const tg=tagInfo(r.type);
-    const dish=(cls,role,o)=>`<div class="dish ${cls}"><div class="role">${role}</div><div class="name">${o.title}${o.sub?`<small>${o.sub}</small>`:""}</div></div>`;
-    const isToday=curMonth===todayMonthLabel&&r.d===todayDay;
-    const id=rid(curMonth,r.d);const mc=madeCount(madeMap,curMonth,r.d);const made=mc>0?(mc===3?' is-made is-made-all':' is-made'):'';const fav=favMap[id]?' is-fav':'';const note=(noteMap[id]&&noteMap[id].trim())?' is-note':'';
-    return `<article class="day${isToday?' today':''}${made}${fav}${note}" tabindex="0" role="button" data-idx="${i}" data-id="${id}" aria-label="${r.d}日の献立を開く${isToday?'（今日）':''}">
-      <div class="day-top"><div class="day-date"><span class="d">${r.d}</span><span class="w ${wkClass(r.w)}">${r.w}</span>${isToday?'<span class="today-chip">今日</span>':''}<span class="bdg bdg-fav">★</span><span class="bdg bdg-made">${madeBadgeText(mc)}</span><span class="bdg bdg-note">📝</span></div><span class="day-tag ${tg.cls}">${tg.txt}</span></div>
-      <div class="dishes">${dish("main","主菜",r.main)}${dish("side","副菜",r.side)}${dish("soup","汁物",r.soup)}</div>
-      <div class="tap-hint">タップで作り方 →</div>
-    </article>`;
-  }).join("");
-  // 買い物リスト
-  $("weekTabs").innerHTML=shopping.map((w,i)=>`<button class="week-tab ${i===0?'active':''}" data-w="${i}">${w.label}</button>`).join("");
-  $("shopPanels").innerHTML=shopping.map((w,i)=>`
-    <div class="shop-panel ${i===0?'active':''}" data-p="${i}">
-      <div class="shop-bar"><div class="week-range">📅 ${w.range} の買い物</div><button class="copy-btn" data-copy="${i}">📋 リストをコピー</button></div>
-      <div class="shop-cats">${catBlock("cat-meat","肉","肉類",w.meat,curMonth+"|"+i)}${catBlock("cat-fish","魚","魚介",w.fish,curMonth+"|"+i)}${catBlock("cat-other","菜","野菜・その他",w.other,curMonth+"|"+i)}</div>
-    </div>`).join("");
-  // 作り置き
-  $("stockGrid").innerHTML=(stockByMonth[curMonth]||[]).map((s,i)=>`
-  <article class="stock" tabindex="0" role="button" data-sidx="${i}" aria-label="${s.name}の作り方を開く">
-    <h4>${s.name}<span class="keep">${s.keep}</span></h4>
-    <div class="preview">主な材料：${s.ing.slice(0,3).map(x=>splitQty(x).name).join("・")} ほか</div>
-    <div class="s-hint">タップで作り方 →</div>
-  </article>`).join("");
-}
+/* ───────── 料理帳 ───────── */
+const SYN=["人参 にんじん","じゃがいも 新じゃが じゃが芋","卵 たまご 玉子","玉ねぎ たまねぎ 玉葱","長ねぎ 小ねぎ ねぎ 葱","生姜 しょうが","大根 だいこん","豚 ぶた","鶏 とり チキン","牛 ビーフ","さば 鯖","鮭 さけ サーモン","ぶり 鰤","なす 茄子","きのこ しめじ えのき まいたけ エリンギ しいたけ なめこ マッシュルーム","ひき肉 挽肉 挽き肉 ひきにく","豆腐 とうふ","白菜 はくさい","ごぼう 牛蒡","れんこん 蓮根"].map(x=>x.split(" "));
+const kana=s=>s.normalize("NFKC").toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
+SYN.forEach(g=>g.forEach((w,i)=>g[i]=kana(w)));
+const terms=q=>kana(q).split(/[\s、,・]+/).filter(Boolean);
+ALL.forEach(x=>{x.tx=kana([x.title,x.sub,...x.ing.map(i=>i.replace(/鶏(ガラ|がら)\S*/g,""))].join(" "))});
+const has=(x,t)=>{const g=SYN.find(g=>g.includes(t));if(!g)return x.tx.includes(t);const tx=t==="牛"?x.tx.replace(/牛乳|牛蒡/g,""):x.tx;return(t==="ねぎ"||t==="長ねぎ"||t==="小ねぎ")?tx.replace(/玉ねぎ/g,"").includes(t):t==="きのこ"||g[0]===t||!/しめじ|えのき|まいたけ|えりんぎ|しいたけ|なめこ/.test(t)?g.some(w=>tx.includes(w)):tx.includes(t)};
+const mainIng=x=>x.ing.map(i=>parseIng(i).n.replace(/（[^）]*）/g,"")).filter(n=>!SHOP_EXCLUDE.has(n)).slice(0,4).map(esc).join("、");
+let fl={slot:"",more:""},shown=30;
+const pickBtns=(id,opts,key)=>{$(id).innerHTML=opts.map(([v,n])=>`<button data-k="${v}" aria-pressed="${fl[key]===v}">${n}</button>`).join("")};
+$("quick").innerHTML="";
+function renderBook(){$("app").className="";pickBtns("fSlot",[["","すべて"],["main","主菜"],["side","副菜"],["soup","汁物"],["stock","作り置き"]],"slot");pickBtns("fMore",[["season","今が旬"],["q","20分以内"],["fav","お気に入り"],["made","作った"],["memo","メモあり"],["new","新しい料理"]],"more");
+  const ts=terms($("q").value),mo=TODAY.getMonth()+1;
+  $("quick").innerHTML=["鶏もも","豚こま","ひき肉","豆腐","卵",...shunByMonth[mo+"月"].slice(0,3)].map(w=>`<button data-w="${esc(w)}" aria-pressed="${ts.includes(kana(w))}">${esc(w)}</button>`).join("");
+  let L=ALL.filter(x=>!/^〆/.test(x.title)&&(!fl.slot||x.slot===fl.slot));
+  const F={season:x=>x.months.has(mo),q:x=>{const t=timeOf(x);return t.act<=20&&!t.wait},fav:x=>S.fav[x.title],made:x=>S.made[x.title],memo:x=>S.memo[x.title],new:x=>x.isNew}[fl.more];if(F)L=L.filter(F);
+  L=L.map(x=>({x,h:ts.filter(t=>has(x,t))})).filter(o=>!ts.length||o.h.length);
+  L.sort((a,b)=>b.h.length-a.h.length||(fl.more==="made"?(lastMade(b.x.title)>lastMade(a.x.title)?1:-1):b.x.months.has(mo)-a.x.months.has(mo)));
+  $("found").textContent=L.length+"品"+(ts.length>1?"（"+ts.length+"つ全部使えるのは"+L.filter(o=>o.h.length===ts.length).length+"品）":"");
+  const raw=$("q").value.normalize("NFKC").split(/[\s、,・]+/).filter(Boolean);
+  $("book").innerHTML=L.slice(0,shown).map(({x,h})=>`<button class="row dish" style="grid-template-columns:1fr auto" data-s="${x.slot}" data-t="${esc(x.title)}"><span><span class="d">${ROLE[x.slot]}</span><span class="m">${esc(x.title)}</span><span class="s">${mainIng(x)}</span>${ts.length>1?`<span class="hit">${esc(raw.filter(r=>h.includes(kana(r))).join("・"))}が使える</span>`:""}</span><span class="f">${timeTxt(timeOf(x),1)}${S.fav[x.title]?"<br><b>お気に入り</b>":""}${S.made[x.title]?"<br>"+S.made[x.title].length+"回作った":""}</span></button>`).join("")||`<p class="empty">${{fav:"お気に入りはまだありません。料理を開いて「お気に入り」を押すと、ここに並びます。",made:"作った記録はまだありません。料理を開いて「作ったら押す」を押すと、ここに並びます。",memo:"メモを書いた料理はまだありません。"}[fl.more]||"見つかりませんでした。別の言い方か、食材を減らして試してください。"}</p>`;
+  $("more").hidden=L.length<=shown}
+$("q").addEventListener("input",()=>{shown=30;renderBook()});
+$("more").addEventListener("click",()=>{shown+=30;renderBook()});
+$("quick").addEventListener("click",e=>{const b=e.target.closest("[data-w]");if(!b)return;const w=b.dataset.w,a=$("q").value.split(/[\s、,・]+/).filter(Boolean),i=a.indexOf(w);if(i<0)a.push(w);else a.splice(i,1);$("q").value=a.join(" ");shown=30;renderBook()});
+[["fSlot","slot"],["fMore","more"]].forEach(([id,k])=>$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const v=b.dataset.k;fl[k]=k==="more"&&fl[k]===v?"":v;shown=30;renderBook()}));
+$("book").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b)openDish(b.dataset.s,b.dataset.t)});
 
-function splitQty(item){const m=item.match(/^(.+?)\s+([0-9０-９～].*)$/);return m?{name:m[1],qty:m[2]}:{name:item,qty:""};}
-function catBlock(cls,ico,title,arr,keyPrefix){
-  const checks=getChecks();
-  const lis=arr.map((x,j)=>{const p=splitQty(x);const key=`${keyPrefix}|${cls}|${j}`;const done=checks[key]?" done":"";return `<li class="li-item${done}" data-key="${key}"><span class="name-txt">${p.name}</span>${p.qty?`<span class="qty">${p.qty}</span>`:""}</li>`;}).join("");
-  return `<div class="shop-cat ${cls}"><h4><span class="ico">${ico}</span>${title}</h4><ul>${lis}</ul></div>`;
-}
+/* ───────── タイマーと画面の点灯 ───────── */
+let timers=[],tick=null,AC=null,wake=null,wantWake=false,ring=0;
+async function keepAwake(on){wantWake=on;if(!on){try{wake&&wake.release()}catch(e){}wake=null;return true}try{wake=await navigator.wakeLock.request("screen");return true}catch(e){return false}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState!=="visible")return;if(wantWake)keepAwake(true);if(iso(now())!==iso(TODAY)){const was=iso(cur)===iso(TODAY);TODAY=now();if(was)cur=TODAY;if(!$("sheet").open)refresh()}});
+function startTimer(name,label,sec){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}timers.push({n:name+" "+label,end:Date.now()+sec*1000});$("tms").innerHTML="";if(!tick)tick=setInterval(tickT,250);tickT()}
+function beep(){try{[0,.22,.44].forEach(o=>{const t=AC.currentTime+o,g=AC.createGain(),s=AC.createOscillator();s.frequency.value=1318;g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);s.connect(g).connect(AC.destination);s.start(t);s.stop(t+.2)})}catch(e){}try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
+function tickT(){const el=$("tms");el.hidden=!timers.length;document.body.classList.toggle("has-tm",!!timers.length);if(!timers.length){clearInterval(tick);tick=null;return}
+  const fin=timers.some(t=>t.end<=Date.now()&&Date.now()-t.end<60000);if(fin&&Date.now()-ring>1600){ring=Date.now();beep()}
+  if(el.children.length!==timers.length)el.innerHTML=timers.map((t,i)=>`<div><span>${esc(t.n)}</span><b></b><button data-x="${i}">止める</button></div>`).join("");
+  timers.forEach((t,i)=>{const s=Math.max(0,Math.ceil((t.end-Date.now())/1000)),q=el.children[i],z=n=>String(n).padStart(2,"0");q.querySelector("b").textContent=!s?"できた":s>=3600?Math.floor(s/3600)+":"+z(Math.floor(s%3600/60))+":"+z(s%60):Math.floor(s/60)+":"+z(s%60);q.className=s?"":"fin"})}
+$("tms").addEventListener("click",e=>{const b=e.target.closest("[data-x]");if(b){timers.splice(+b.dataset.x,1);$("tms").innerHTML="";tickT()}});
 
-// モーダル
-const modalBg=$("modalBg"),modalDate=$("modalDate"),modalBody=$("modalBody");
-// 背景（body）のスクロールロック：現在位置を保持して body を固定し、閉じたら元位置へ戻す
-// （iOS Safari では overflow:hidden だけでは背景が動くため position:fixed を使う）
-let _lockedScrollY=0;
-function openModalUI(){
-  _lockedScrollY=window.scrollY||window.pageYOffset||0;
-  document.body.style.position="fixed";
-  document.body.style.top=`-${_lockedScrollY}px`;
-  document.body.style.left="0";document.body.style.right="0";document.body.style.width="100%";
-  modalBg.classList.add("open");
-  modalBody.scrollTop=0;
-}
-function openModal(idx){
-  const r=recipesByMonth[curMonth][idx];
-  modalDate.textContent=`${curMonth}${r.d}日（${r.w}）の献立`;
-  const block=(cls,role,o)=>`
-    <div class="recipe-block ${cls}">
-      <div class="rb-head"><span class="rb-role">${role}</span><h3>${o.title}</h3>${madeBtn(curMonth,r.d,cls.replace("r-",""))}</div>
-      <div class="recipe-cols">
-        <div><div class="col-label">材料（2人分）</div><ul class="ing">${o.ing.map(x=>`<li>${x}</li>`).join("")}</ul></div>
-        <div><div class="col-label">作り方</div><ol class="steps">${o.steps.map(x=>`<li>${x}</li>`).join("")}</ol></div>
-      </div>
-      ${o.tip?`<div class="tip"><b>💡 コツ</b>：${o.tip}</div>`:""}
-    </div>`;
-  modalBody.innerHTML=actionBar(curMonth,r.d)+noteSection(curMonth,r.d)+block("r-main","主菜",r.main)+block("r-side","副菜",r.side)+block("r-soup","汁物",r.soup);
-  openModalUI();
-}
-function openStock(idx){
-  const s=stockByMonth[curMonth][idx];
-  modalDate.textContent=s.name;
-  modalBody.innerHTML=`
-    <div class="recipe-block r-side" style="border-bottom:none">
-      <div class="rb-head"><span class="rb-role" style="background:var(--kuchiba)">作り置き</span><h3>${s.name}<span class="keep" style="margin-left:10px">${s.keep}</span></h3></div>
-      <div class="recipe-cols">
-        <div><div class="col-label">材料</div><ul class="ing">${s.ing.map(x=>`<li>${x}</li>`).join("")}</ul></div>
-        <div><div class="col-label">作り方</div><ol class="steps">${s.steps.map(x=>`<li>${x}</li>`).join("")}</ol></div>
-      </div>
-      ${s.tip?`<div class="tip"><b>💡 コツ</b>：${s.tip}</div>`:""}
-    </div>`;
-  openModalUI();
-}
-function closeModal(){
-  modalBg.classList.remove("open");
-  document.body.style.position="";document.body.style.top="";
-  document.body.style.left="";document.body.style.right="";document.body.style.width="";
-  window.scrollTo(0,_lockedScrollY);
-}
+/* ───────── 設定・バックアップ ───────── */
+$("openSet").addEventListener("click",()=>{ctx={};openSheet("設定・バックアップ",`<p class="lbl">いつもの人数</p><div class="step"><button data-ppl="-1" aria-label="減らす">−</button><output id="ppl">${S.people}人分</output><button data-ppl="1" aria-label="増やす">＋</button></div><p class="note" style="margin-top:6px">材料と買い物リストの分量が変わります。</p>
+  <p class="lbl" style="margin-top:26px">記録を取り出す</p><p class="note" style="margin-bottom:8px">作った記録${Object.keys(S.made).length}品、お気に入り${Object.keys(S.fav).length}品、メモ${Object.keys(S.memo).length}件と、入れ替えた献立が入ります。記録はこの端末だけに保存されています。</p><button class="btn small" data-bk>記録を送る・コピーする</button>
+  <p class="lbl" style="margin-top:26px"><label for="bkIn">取り出した記録を読み込む</label></p><p class="note" style="margin-bottom:8px">スマホを替えたときや、家族のスマホに同じ献立を入れるときに使います。いまの記録は消えず、足し合わされます。</p><textarea class="field" id="bkIn" rows="3" placeholder="ここに貼り付け"></textarea><p style="margin-top:8px"><button class="btn small" data-rs>読み込む</button></p>`,1)});
+function restore(t){let j;try{j=JSON.parse(t.trim());if(j.v!==3)throw 0}catch(e){toast("読み込めませんでした。取り出した文字を最初から最後まで貼り付けてください");return}
+  const obj=o=>o&&typeof o==="object"&&!Array.isArray(o)?o:{};
+  Object.entries(obj(j.made)).forEach(([k,a])=>{if(Array.isArray(a))S.made[k]=[...new Set([...(S.made[k]||[]),...a.filter(z=>z===""||/^\d{4}-\d\d-\d\d$/.test(z))])]});
+  Object.keys(obj(j.fav)).forEach(k=>S.fav[k]=1);Object.entries(obj(j.memo)).forEach(([k,v])=>{if(!S.memo[k])S.memo[k]=String(v)});
+  Object.entries(obj(j.plan)).forEach(([k,v])=>{if(/^\d{4}-\d\d-\d\d$/.test(k)&&v&&typeof v==="object"){const p={};SLOTS.forEach(s=>{if(v[s]===null||typeof v[s]==="string")p[s]=v[s]});S.plan[k]=p}});
+  if(Array.isArray(j.extra))j.extra.forEach(x=>{if(x&&x.t&&!S.extra.some(z=>z.t===x.t))S.extra.push({t:String(x.t),done:!!x.done})});save();$("sheet").close();toast("記録を読み込みました")}
 
-// イベント委譲
-$("calendar").addEventListener("click",e=>{const c=e.target.closest(".day");if(c)openModal(+c.dataset.idx);});
-$("calendar").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("day")){e.preventDefault();openModal(+e.target.dataset.idx);}});
-$("modalClose").addEventListener("click",closeModal);
-modalBg.addEventListener("click",e=>{if(e.target===modalBg)closeModal()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
-
-// 作った／お気に入りボタン（モーダル内）
-modalBody.addEventListener("click",e=>{
-  const b=e.target.closest(".ract");if(!b)return;
-  const key=b.dataset.act==="made"?MADE_KEY:FAV_KEY;
-  const id=b.dataset.id;const on=!getMap(key)[id];
-  setFlag(key,id,on);
-  b.classList.toggle("on",on);
-  if(b.dataset.act==="made")b.textContent=on?"✓ 作った":"作った？";
-  else b.textContent=on?"★ お気に入り":"☆ お気に入り";
-  if(on)toast(b.dataset.act==="made"?"「作った」に記録しました":"お気に入りに登録しました");
-  refreshBadges();
-  if($("searchView").classList.contains("active"))renderSearch();
-});
-// メモ欄（モーダル内・自動保存）
-modalBody.addEventListener("input",e=>{
-  const t=e.target.closest(".recipe-note");if(!t)return;
-  setNote(t.dataset.id,t.value);
-  refreshBadges();
-});
-// 月カードのバッジを再描画（再生成せず状態のみ更新）。作った状態は品目単位の件数で判定。
-function madeBadgeText(cnt){return cnt===3?"✓ 全部作った":cnt>0?"✓ "+cnt+"品作った":"✓作った";}
-function refreshBadges(){
-  const made=getMap(MADE_KEY),fav=getMap(FAV_KEY),notes=getMap(NOTE_KEY);
-  $("calendar").querySelectorAll(".day").forEach(card=>{
-    const id=card.dataset.id;
-    const cnt=DISH_SLOTS.filter(s=>made[id+"-"+s]).length;
-    card.classList.toggle("is-made",cnt>0);
-    card.classList.toggle("is-made-all",cnt===3);
-    const bdg=card.querySelector(".bdg-made");if(bdg)bdg.textContent=madeBadgeText(cnt);
-    card.classList.toggle("is-fav",!!fav[id]);
-    card.classList.toggle("is-note",!!(notes[id]&&notes[id].trim()));
-  });
-}
-
-function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800);}
-$("shopPanels").addEventListener("click",e=>{
-  const cp=e.target.closest(".copy-btn");
-  if(cp){const w=curShopWeeks[+cp.dataset.copy];const txt=[...w.meat,...w.fish,...w.other].join("\n");
-    navigator.clipboard.writeText(txt).then(()=>toast("買い物リストをコピーしました"));return;}
-  const li=e.target.closest(".shop-cat li");if(li){li.classList.toggle("done");setCheck(li.dataset.key,li.classList.contains("done"));}
-});
-$("weekTabs").addEventListener("click",e=>{const b=e.target.closest(".week-tab");if(!b)return;
-  document.querySelectorAll(".week-tab").forEach(t=>t.classList.remove("active"));
-  document.querySelectorAll(".shop-panel").forEach(p=>p.classList.remove("active"));
-  b.classList.add("active");document.querySelector(`.shop-panel[data-p="${b.dataset.w}"]`).classList.add("active");});
-
-$("stockGrid").addEventListener("click",e=>{const c=e.target.closest(".stock");if(c)openStock(+c.dataset.sidx);});
-$("stockGrid").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("stock")){e.preventDefault();openStock(+e.target.dataset.sidx);}});
-
-// アーカイブ
-const arcMonths=Object.keys(archive);
-let totalDays=0;arcMonths.forEach(m=>totalDays+=Object.keys(archive[m].menus).length);
-$("totalBadge").textContent=`🍽 全 ${totalDays} 日分の献立`;
-$("monthTabs").innerHTML=arcMonths.map((m,i)=>`<button class="month-tab ${i===arcMonths.length-1?'active':''}" data-m="${m}">${m}</button>`).join("");
-const WD=["日","月","火","水","木","金","土"];
-function renderCal(mk){
-  const info=archive[mk];const menus=info.menus;const sw=info.startWeekday;
-  let cells="";
-  WD.forEach((w,i)=>cells+=`<div class="wd ${i===0?'sun':i===6?'sat':''}">${w}</div>`);
-  for(let i=0;i<sw;i++)cells+=`<div class="cell empty"></div>`;
-  for(let d=info.start;d<=info.end;d++){
-    const m=menus[String(d)];
-    if(m){const isToday=mk===todayMonthLabel&&d===todayDay;cells+=`<div class="cell has${isToday?' today':''}" tabindex="0" role="button" data-d="${d}" data-mk="${mk}" aria-label="${d}日 ${m.name}"><span class="cd">${d}</span><span class="ce">${m.emoji}</span><span class="cal-name">${m.name}</span></div>`;}
-    else cells+=`<div class="cell"><span class="cd">${d}</span></div>`;
-  }
-  $("calArea").innerHTML=`<div class="cal">${cells}</div>`;
-}
-renderCal(arcMonths[arcMonths.length-1]);
-$("monthTabs").addEventListener("click",e=>{const b=e.target.closest(".month-tab");if(!b)return;
-  document.querySelectorAll(".month-tab").forEach(t=>t.classList.remove("active"));
-  b.classList.add("active");renderCal(b.dataset.m);});
-
-function openArchiveModal(mk,d){
-  const info=archive[mk];
-  const menuItem=info&&info.menus[String(d)];
-  const recipes=recipesByMonth[mk];
-  const r=recipes&&recipes.find(x=>x.d===d);
-  if(r){
-    modalDate.textContent=`${mk}${d}日（${r.w}）の献立`;
-    const block=(cls,role,o)=>`
-      <div class="recipe-block ${cls}">
-        <div class="rb-head"><span class="rb-role">${role}</span><h3>${o.title}</h3>${madeBtn(mk,d,cls.replace("r-",""))}</div>
-        <div class="recipe-cols">
-          <div><div class="col-label">材料（2人分）</div><ul class="ing">${o.ing.map(x=>`<li>${x}</li>`).join("")}</ul></div>
-          <div><div class="col-label">作り方</div><ol class="steps">${o.steps.map(x=>`<li>${x}</li>`).join("")}</ol></div>
-        </div>
-        ${o.tip?`<div class="tip"><b>💡 コツ</b>：${o.tip}</div>`:""}
-      </div>`;
-    modalBody.innerHTML=actionBar(mk,d)+noteSection(mk,d)+block("r-main","主菜",r.main)+block("r-side","副菜",r.side)+block("r-soup","汁物",r.soup);
-  } else {
-    modalDate.textContent=`${mk}${d}日`;
-    modalBody.innerHTML=actionBar(mk,d)+noteSection(mk,d)+`<div class="recipe-block r-main" style="border-bottom:none"><div class="rb-head"><h3 style="font-size:1.3rem">${menuItem?menuItem.emoji+" "+menuItem.name:"この日の献立"}</h3></div><p style="padding:16px 0;color:var(--sumi)">この月のレシピ詳細は準備中です。</p></div>`;
-  }
-  openModalUI();
-}
-$("calArea").addEventListener("click",e=>{
-  const c=e.target.closest(".cell.has");
-  if(!c)return;
-  openArchiveModal(c.dataset.mk,+c.dataset.d);
-});
-$("calArea").addEventListener("keydown",e=>{
-  if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("has")){
-    e.preventDefault();openArchiveModal(e.target.dataset.mk,+e.target.dataset.d);
-  }
-});
-
-// レシピ検索（食材・料理名／お気に入り・作った絞り込み・全月横断）
-const RECIPE_INDEX=[];
-Object.keys(recipesByMonth).forEach(month=>{
-  recipesByMonth[month].forEach(r=>{
-    const ing=[...r.main.ing,...r.side.ing,...r.soup.ing].join(" ");
-    RECIPE_INDEX.push({month,day:r.d,main:r.main.title,
-      dishes:`${r.main.title}・${r.side.title}・${r.soup.title}`,
-      text:`${r.main.title} ${r.side.title} ${r.soup.title} ${r.main.sub||""} ${ing}`});
-  });
-});
-Object.keys(archive).forEach(month=>{
-  if(recipesByMonth[month])return; // レシピ詳細のない月は料理名で
-  const menus=archive[month].menus;
-  Object.keys(menus).forEach(d=>{
-    RECIPE_INDEX.push({month,day:+d,main:menus[d].name,dishes:menus[d].name,text:menus[d].name});
-  });
-});
-let searchFilter="all";
-function renderSearch(){
-  const q=$("searchInput").value.trim().toLowerCase();
-  const made=getMap(MADE_KEY),fav=getMap(FAV_KEY),notes=getMap(NOTE_KEY);
-  const hasNote=id=>notes[id]&&notes[id].trim();
-  let items=RECIPE_INDEX;
-  if(searchFilter==="fav")items=items.filter(it=>fav[rid(it.month,it.day)]);
-  else if(searchFilter==="made")items=items.filter(it=>madeCount(made,it.month,it.day)>0);
-  else if(searchFilter==="note")items=items.filter(it=>hasNote(rid(it.month,it.day)));
-  if(q)items=items.filter(it=>it.text.toLowerCase().includes(q)||(notes[rid(it.month,it.day)]||"").toLowerCase().includes(q));
-  const cnt=$("searchCount");
-  if(!items.length){
-    const msg=searchFilter==="fav"?"お気に入りはまだありません。レシピを開いて「☆ お気に入り」をタップしてください。":searchFilter==="made"?"「作った」記録はまだありません。レシピを開いて記録できます。":searchFilter==="note"?"メモはまだありません。レシピを開いてメモを書けます。":"該当するレシピが見つかりませんでした。";
-    $("searchResults").innerHTML=`<div class="search-empty">${msg}</div>`;
-    cnt.textContent="";return;
-  }
-  cnt.innerHTML=`<span class="search-hint">${items.length}件のレシピ</span>`;
-  $("searchResults").innerHTML=items.map(it=>{
-    const id=rid(it.month,it.day);
-    return `<button class="sresult" data-month="${it.month}" data-day="${it.day}">
-      <div class="sr-date">${it.month}${it.day}日</div>
-      <div class="sr-dish">${it.main}${fav[id]?' <span class="sr-fav">★</span>':''}${madeCount(made,it.month,it.day)>0?' <span class="sr-made">✓'+(madeCount(made,it.month,it.day)===3?'':madeCount(made,it.month,it.day))+'</span>':''}${hasNote(id)?' <span class="sr-note">📝</span>':''}</div>
-      <div class="sr-sub">${it.dishes}</div>
-      ${hasNote(id)?`<div class="sr-sub sr-note">📝 ${esc(notes[id])}</div>`:""}
-    </button>`;
-  }).join("");
-}
-$("searchInput").addEventListener("input",renderSearch);
-$("searchFilters").addEventListener("click",e=>{
-  const b=e.target.closest(".filt");if(!b)return;
-  searchFilter=b.dataset.f;
-  document.querySelectorAll("#searchFilters .filt").forEach(x=>x.classList.toggle("active",x===b));
-  renderSearch();
-});
-$("searchResults").addEventListener("click",e=>{
-  const b=e.target.closest(".sresult");if(!b)return;
-  openArchiveModal(b.dataset.month,+b.dataset.day);
-});
-renderSearch();
-
-// 初期描画
-renderMonth();
+/* ───────── 画面の切り替え ───────── */
+let view="today";const pos={};
+const DRAW={today:()=>renderToday(),calendar:renderCal,shopping:renderShop,dishes:renderBook};
+function refresh(){DRAW[view]()}
+function show(v){if(!DRAW[v])v="today";pos[view]=scrollY;view=v;document.body.dataset.view=v;Object.keys(DRAW).forEach(k=>$("v-"+k).hidden=k!==v);document.querySelectorAll(".tabs button").forEach(b=>{if(b.dataset.v===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});refresh();try{if(location.hash.slice(1)!==v)history.replaceState(null,"","#"+v)}catch(e){}}
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const v=b.dataset.v,same=v===view;if(v==="today"&&same)cur=TODAY;if(v==="calendar"&&!same)mon=day(TODAY.getFullYear(),TODAY.getMonth(),1);show(v);
+  const t=v==="calendar"&&!same&&innerWidth<900&&document.querySelector("#v-calendar .now");if(t)t.scrollIntoView({block:"center"});else scrollTo(0,same||v==="today"?0:pos[v]||0)});
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
+addEventListener("resize",()=>{if(view==="calendar"&&(innerWidth>=900)!==!!document.querySelector(".pad"))renderCal()});
+document.addEventListener("keydown",e=>{if(view!=="today"||$("sheet").open||/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==="ArrowLeft")goDay(add(cur,-1));if(e.key==="ArrowRight")goDay(add(cur,1),1)});
+show(location.hash.slice(1)||"today");
+if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
 </html>
