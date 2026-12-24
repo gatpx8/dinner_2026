@@ -295,11 +295,11 @@ function askWarnDraw(){const b=$("askW");if(!b||AK.kind==="dish")return;const w=
 function openAsk(a){AK=a;const baby=a.kind!=="dish",subs=baby?(a.q?askBabySubs(a.q):[]):askSubs(a.ing),ex=baby?(a.q?["しらすで代用してもいい？","冷凍できる？","食べないときの工夫は？"]:["どう食べさせるといい？","どのくらいずつ増やす？"]):["材料が足りないときは？","作り置きできる？","半分の量で作るには？"];
   openSheet("代わり・質問",`<p class="ask-t">${esc(a.title)}</p>
   ${subs.length?`<h3 class="bh">手元にないときの代わり</h3><ul class="blist subs">${subs.map(([n,t])=>`<li><b>${esc(n)}</b><span>${esc(t)}</span></li>`).join("")}</ul>${baby?'<p class="note">食べて問題がなかった食材だけを挙げています。</p>':""}`:""}
-  <h3 class="bh"><label for="askQ">ほかの質問をClaudeに聞く</label></h3><textarea class="field" id="askQ" rows="3" placeholder="例：${ex[0]}"></textarea>
+  <h3 class="bh"><label for="askQ">ほかの質問をAIに聞く</label></h3><textarea class="field" id="askQ" rows="3" placeholder="例：${ex[0]}"></textarea>
   <div class="pick" style="margin-top:10px">${ex.map(t=>`<button data-askx="${esc(t)}">${esc(t)}</button>`).join("")}</div><div id="askW" role="status"></div>
-  <p style="margin-top:14px"><button class="btn main" data-askgo>Claudeを開いて聞く</button></p>
-  <p class="note" style="margin-top:12px">質問文を持ってClaudeが開くので、内容を見てから送信してください。入力欄が空のときは、長押しして貼り付けます（質問文はコピー済みです）。</p>
-  <p class="note" style="margin-top:8px">開いた人のClaudeの利用枠を使います。料理の内容${baby?"、月齢、食べた食材とお休み中の食材":""}を添えます。${baby?"生年月日は入りません。":""}</p>${baby?'<p class="note" style="margin-top:8px">AIの答えは間違うことがあります。迷うときや体調のことは、小児科や区役所の栄養相談へ。</p>':""}`)}
+  <div class="line" style="margin-top:14px;gap:10px"><button class="btn main" data-askgo>Claudeで聞く</button><button class="btn" data-asksend>質問文を送る</button></div>
+  <p class="note" style="margin-top:12px">「Claudeで聞く」は、質問文を持ってClaudeが開きます。入力欄が空のときは、長押しして貼り付けてください（質問文はコピー済みです）。「質問文を送る」は、ChatGPTなど別のAIやLINEに渡せます。</p>
+  <p class="note" style="margin-top:8px">質問文には、料理の内容${baby?"、月齢、食べた食材とお休み中の食材":""}が入ります。${baby?"生年月日は入りません。":""}</p>${baby?'<p class="note" style="margin-top:8px">AIの答えは間違うことがあります。迷うときや体調のことは、小児科や区役所の栄養相談へ。</p>':""}`)}
 function askCopy(t){try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).catch(()=>{});return}}catch(e){}}
 function askInit(){
   document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const D=b.dataset;
@@ -307,5 +307,5 @@ function askInit(){
     else if(D.bask!=null){if(D.bask==="new"){const f=bNew(cur);openAsk({kind:"new",title:bN(f)+"を初めて試す",d:cur,ing:[bN(f)],steps:["離乳食用スプーン1さじだけ試す"]})}
       else{const q=bMeal(cur,+D.bask),x=bDish(q);openAsk({kind:"meal",title:[x.stp,x.okazu].filter(Boolean).join("、"),d:cur,q,ing:x.ing.map(i=>i.join("")),steps:x.steps})}}
     else if(D.askx){$("askQ").value=D.askx;askWarnDraw()}
-    else if("askgo"in D){if(!$("askQ").value.trim()){toast("質問を入れてください");$("askQ").focus();return}const t=askText();askCopy(t);window.open("https://claude.ai/new?q="+encodeURIComponent(t),"_blank","noopener")}});
+    else if("askgo"in D||"asksend"in D){if(!$("askQ").value.trim()){toast("質問を入れてください");$("askQ").focus();return}const t=askText();if("asksend"in D){send(t,"質問文をコピーしました。使っているAIに貼り付けてください");return}askCopy(t);window.open("https://claude.ai/new?q="+encodeURIComponent(t),"_blank","noopener")}});
   $("shB").addEventListener("input",e=>{if(e.target.id==="askQ")askWarnDraw()})}
