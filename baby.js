@@ -143,12 +143,12 @@ function bFoods(setup){const G=[["主食","staple"],["たんぱく質","prot"],[
   return G.map(([t,k])=>`<p class="lbl">${t}</p><div class="pick foods">${B_FOOD.filter(f=>(f.k===k||(k==="prot"&&f.k==="other"))&&f.m<=m).map(f=>{const s=setup?(bDraft[f.id]?"ok":""):bState(f.id);return`<button data-food="${f.id}" class="f-${s||"no"}" aria-label="${esc(f.n)}：${s==="ok"?"食べた":s==="ng"?"お休み中":"まだ"}">${esc(f.n)}</button>`}).join("")}</div>`).join("")}
 let bDraft={rice:1},bBirth="",bView="menu";
 function renderBaby(){const el=$("v-baby");$("app").className=bOn()?tone(cur):"";
-  if(!bOn()){el.innerHTML=`<div class="head"><div class="w"><h2 class="bt">離乳食をはじめる</h2><p class="note">生年月日と記録はこの端末だけに保存され、サイトには載りません。</p></div></div><div class="w bpad"><label class="lbl" for="bBirth" style="display:block">生年月日</label><input class="field" type="date" id="bBirth" value="${bBirth}" max="${iso(TODAY)}" style="max-width:260px"><p class="lbl" style="margin-top:22px">おかゆの固さ</p><div class="pick" id="bk0">${[10,7,5,2].map(k=>`<button data-k0="${k}" aria-pressed="${(bDraft.k||7)===k}">${{10:"10倍がゆ",7:"7倍がゆ",5:"5倍がゆ",2:"軟飯"}[k]}</button>`).join("")}</div><h3 class="bh">もう食べたもの</h3><p class="note">食べて問題がなかったものを押してください。献立には、ここで選んだものだけを使います。</p>${bFoods(1)}<p style="margin-top:22px"><button class="btn main" id="bStart">この内容ではじめる</button></p></div>`;return}
+  if(!bOn()){el.innerHTML=`<div class="head"><div class="w"><h2 class="bt">離乳食をはじめる</h2><p class="note">生年月日と記録はこの端末に保存され、サイトには載りません。</p></div></div><div class="w bpad"><label class="lbl" for="bBirth" style="display:block">生年月日</label><input class="field" type="date" id="bBirth" value="${bBirth}" max="${iso(TODAY)}" style="max-width:260px"><p class="lbl" style="margin-top:22px">おかゆの固さ</p><div class="pick" id="bk0">${[10,7,5,2].map(k=>`<button data-k0="${k}" aria-pressed="${(bDraft.k||7)===k}">${{10:"10倍がゆ",7:"7倍がゆ",5:"5倍がゆ",2:"軟飯"}[k]}</button>`).join("")}</div><h3 class="bh">もう食べたもの</h3><p class="note">食べて問題がなかったものを押してください。献立には、ここで選んだものだけを使います。</p>${bFoods(1)}<p style="margin-top:22px"><button class="btn main" id="bStart">この内容ではじめる</button></p>${shPanel()}</div>`;return}
   const a=bAge(cur),st=bStage(cur),I=B_STAGE[st],B=S.baby,ok=bShown(cur);
   const tabs=`<div class="btabs" role="tablist">${[["menu","献立"],["stock","冷凍ストック"],["foods","食べたもの"],["care","注意・設定"]].map(([k,n])=>`<button role="tab" data-bv="${k}" aria-selected="${bView===k}">${n}</button>`).join("")}</div>`;
   const nav=`<div class="mon"><button class="btn" data-bd="-1" aria-label="前の日">‹</button><h2><small>${iso(cur)===iso(TODAY)?"今日　":""}${a.m}か月${a.d}日</small>${mdw(cur)}</h2><button class="btn" data-bd="1" aria-label="次の日">›</button></div>${iso(cur)!==iso(TODAY)?'<p style="text-align:center"><button class="link" data-bd="0">今日に戻る</button></p>':""}`;
   if(bView==="foods"){el.innerHTML=tabs+`<div class="w bpad bsheet"><h3 class="bh">食べたものの記録</h3><p class="note">押すたびに「まだ → 食べた → お休み中」と変わります。食べたものだけを献立に使い、お休み中のものは出しません。</p><p class="legend"><span class="f-ok">食べた</span><span class="f-ng">お休み中</span><span class="f-no">まだ</span></p>${bFoods()}</div>`;return}
-  if(bView==="care"){el.innerHTML=tabs+`<div class="w bpad bsheet">${bCare()}${bSettings()}</div>`;return}
+  if(bView==="care"){el.innerHTML=tabs+`<div class="w bpad bsheet">${bCare()}${bSettings()}${shPanel()}</div>`;return}
   if(!ok){el.innerHTML=tabs+`<div class="head"><div class="w">${nav}</div></div><div class="w bpad bsheet"><p>${a.m<7?"ここの献立は、1日2回食になる生後7か月ごろから使えます。それまでは、なめらかにすりつぶしたおかゆを1さじずつ、様子を見ながら進めてください。":"1歳半をすぎたら、大人の献立を薄味・小さめにして一緒に食べられます。丸いものや固い豆・ナッツは、引き続き避けてください。"}</p></div>`;return}
   if(bView==="stock"){el.innerHTML=tabs+`<div class="w bpad bsheet">${bStock()}</div>`;return}
   const nf=bNew(cur),tk=bTake(cur),recent=f=>{const r=B.food[f.id];return r&&r.d&&(TODAY-fromIso(r.d))/864e5<14};
@@ -180,7 +180,7 @@ function bShop(d){if(!bOn()||!S.baby.shop)return[];const m=bAge(d).m;if(m<7||m>=
   const f=bNew(d);if(f)out.push({n:f.id==="white"?"卵":f.shop||f.n.replace(/（(皮|赤身).*/,""),q:"",i:9});return out}
 function bInit(){
   const el=$("v-baby");
-  el.addEventListener("click",e=>{if(e.target.closest("[data-tm]")){recipeAct(e);return}const b=e.target.closest("button");if(!b)return;const D=b.dataset,y=scrollY,B=S.baby,redraw=()=>{renderBaby();scrollTo(0,y)};
+  el.addEventListener("click",e=>{if(e.target.closest("[data-tm]")){recipeAct(e);return}const b=e.target.closest("button");if(!b)return;const D=b.dataset,y=scrollY,B=S.baby;if(D.sh){shAct(D.sh);return}const redraw=()=>{renderBaby();scrollTo(0,y)};
     if(D.food&&!bOn()){bBirth=$("bBirth").value;bDraft[D.food]=bDraft[D.food]?0:1;redraw();return}
     if(D.k0){bBirth=$("bBirth").value;bDraft.k=+D.k0;redraw();return}
     if(b.id==="bStart"){const v=$("bBirth").value;if(!/^\d{4}-\d\d-\d\d$/.test(v)||fromIso(v)>TODAY){toast("生年月日を入れてください");$("bBirth").focus();return}
@@ -201,3 +201,59 @@ function bInit(){
 function bRestore(j){if(!j||typeof j!=="object"||!/^\d{4}-\d\d-\d\d$/.test(j.birth))return;const cur0=bOn()?S.baby:{birth:j.birth,food:{},kayu:7,meals:2,slow:0,shop:1,alt:{}};
   if(!bOn()){if([10,7,5,2,1].includes(j.kayu))cur0.kayu=j.kayu;if([2,3].includes(j.meals))cur0.meals=j.meals;cur0.slow=j.slow?1:0;cur0.shop=j.shop===0?0:1}
   Object.entries(j.food||{}).forEach(([id,v])=>{if(!bF(id)||!v||!["ok","ng"].includes(v.s))return;const o=cur0.food[id];if(!o||v.s==="ng")cur0.food[id]={s:v.s,...(/^\d{4}-\d\d-\d\d$/.test(v.d)?{d:v.d}:{})}});S.baby=cur0}
+
+/* ── 夫婦の共有 ──
+   記録は、本人のGoogleアカウントに置いた小さなスクリプト（SH_CODE）を通して合わせる。
+   このサイトには、URLも記録も書かない。項目ごとに「いつ変えたか」を持ち、新しいほうを採用する。 */
+const SH_KEY="yushoku_share",SH_CODE="// 夕食ごよみ：夫婦の記録を合わせるための小さな置き場所\n// 自分のGoogleアカウントの中（このスクリプトの保存領域）にだけ保存します。\n// メールやドライブなど、ほかのデータには触れません。\nfunction doPost(e) {\n  const lock = LockService.getScriptLock();\n  lock.waitLock(20000);\n  try {\n    const box = PropertiesService.getScriptProperties();\n    const saved = box.getProperties(), sent = JSON.parse(e.postData.contents).v || {};\n    const now = Date.now(), old = new Date(now - 60 * 864e5).toISOString().slice(0, 10);\n    const all = {}, put = {};\n    Object.keys(saved).forEach(function (k) {\n      const m = k.match(/^(?:plan|alt)\\.(\\d{4}-\\d\\d-\\d\\d)/);\n      if (m && m[1] < old) box.deleteProperty(k); else all[k] = JSON.parse(saved[k]);\n    });\n    Object.keys(sent).slice(0, 1000).forEach(function (k) {\n      const x = sent[k];\n      if (!/^[a-z]+(\\.[\\w-]{1,40})?$/.test(k) || !Array.isArray(x) || JSON.stringify(x).length > 1000) return;\n      const t = Math.min(Number(x[1]) || 0, now + 60000);\n      if (!all[k] || t > all[k][1]) { all[k] = [x[0], t]; put[k] = JSON.stringify(all[k]); }\n    });\n    if (Object.keys(put).length) box.setProperties(put);\n    return reply({ app: \"goyomi\", v: all });\n  } catch (err) {\n    return reply({ app: \"goyomi\", error: String(err) });\n  } finally {\n    lock.releaseLock();\n  }\n}\nfunction doGet() {\n  return ContentService.createTextOutput(\"準備できています。このページのURLを、夕食ごよみに貼り付けてください。\");\n}\nfunction reply(x) {\n  return ContentService.createTextOutput(JSON.stringify(x)).setMimeType(ContentService.MimeType.JSON);\n}\n";
+let SH=(()=>{try{const j=JSON.parse(localStorage.getItem(SH_KEY));if(j&&j.url&&j.v)return j}catch(e){}return null})(),shBusy=false,shAgain=false,shT=null,shErr="";
+const shStore=()=>{try{SH?localStorage.setItem(SH_KEY,JSON.stringify(SH)):localStorage.removeItem(SH_KEY)}catch(e){}};
+const shUrl=t=>{const m=String(t).match(/https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec/);return m?m[0]:""};
+const shLim=()=>iso(add(TODAY,-14)),shDate=k=>(k.match(/^(?:plan|alt)\.(\d{4}-\d\d-\d\d)/)||[])[1]||"";
+const shPlan=p=>{const o={};SLOTS.forEach(s=>{if(p&&(p[s]===null||typeof p[s]==="string"))o[s]=p[s]});return Object.keys(o).length?o:null};
+function shFlat(){const o={},B=S.baby,l=shLim();
+  if(bOn()){["birth","kayu","meals","slow","shop","rest"].forEach(k=>{if(B[k]!=null)o[k]=B[k]});Object.entries(B.food).forEach(([k,v])=>o["food."+k]=v.d?{s:v.s,d:v.d}:{s:v.s});Object.entries(B.alt||{}).forEach(([k,v])=>{if(k.slice(0,10)>=l)o["alt."+k]=v})}
+  Object.entries(S.plan).forEach(([k,v])=>{const p=shPlan(v);if(p&&k>=l)o["plan."+k]=p});return o}
+function shValid(k,v){const D=/^\d{4}-\d\d-\d\d$/,[a,b]=[k.split(".")[0],k.slice(k.indexOf(".")+1)];
+  if(a==="food")return!!bF(b)&&(v===null||(!!v&&["ok","ng"].includes(v.s)&&(v.d===undefined||D.test(v.d))));
+  if(a==="alt")return/^\d{4}-\d\d-\d\d-[0-2]$/.test(b)&&(v===null||(Number.isInteger(v)&&v>=0&&v<1000));
+  if(a==="plan")return D.test(b)&&(v===null||!!shPlan(v));
+  return k==="birth"||k==="rest"?D.test(v):k==="kayu"?[10,7,5,2,1].includes(v):k==="meals"?v===2||v===3:(k==="slow"||k==="shop")&&(v===0||v===1)}
+// 端末の今の状態と、前に合わせたときの状態を比べ、変わった項目に時刻をつける
+function shMark(){const f=shFlat(),l=shLim(),on=bOn();new Set([...Object.keys(f),...Object.keys(SH.v)]).forEach(k=>{const dt=shDate(k);if(dt&&dt<l){delete SH.v[k];return}if(!on&&!k.startsWith("plan."))return;
+  const v=k in f?f[k]:null,o=SH.v[k];if(!o&&v===null)return;if(v===null&&!/^(food|alt|plan)\./.test(k))return;if(!o||JSON.stringify(o[0])!==JSON.stringify(v))SH.v[k]=[v,Math.max(Date.now(),o?o[1]+1:0)]})}
+function shPut(k,v){const i=k.indexOf("."),a=i<0?k:k.slice(0,i),b=k.slice(i+1);
+  if(a==="plan"){if(v)S.plan[b]=shPlan(v);else delete S.plan[b];return}
+  if(!S.baby)S.baby={birth:"",food:{},kayu:7,meals:2,slow:0,shop:1,alt:{}};const B=S.baby;
+  if(a==="food"){if(v)B.food[b]=v;else delete B.food[b]}else if(a==="alt"){B.alt=B.alt||{};if(v===null)delete B.alt[b];else B.alt[b]=v}else B[a]=v}
+function shMerge(all){shMark();const was=bOn(),got=[],l=shLim();Object.entries(all).forEach(([k,x])=>{if(!Array.isArray(x)||!shValid(k,x[0]))return;const dt=shDate(k);if(dt&&dt<l)return;const t=Number(x[1])||0,o=SH.v[k],v=k.startsWith("plan.")&&x[0]?shPlan(x[0]):x[0]&&x[0].s?(x[0].d?{s:x[0].s,d:x[0].d}:{s:x[0].s}):x[0];
+    if(o&&o[1]>t)return;const same=o?JSON.stringify(o[0])===JSON.stringify(v):v===null;SH.v[k]=[v,t];if(!same){shPut(k,v);got.push(k)}});
+  if(S.baby&&!bOn())S.baby=null;
+  if(got.length){store();const a=document.activeElement;if(!$("sheet").open&&!(a&&/INPUT|TEXTAREA/.test(a.tagName))){const y=scrollY;refresh();scrollTo(0,y)}
+    const f=got.filter(k=>k.startsWith("food."));if(was&&f.length)toast(f.length===1?`相手の記録：${bN(bF(f[0].slice(5)))}は「${({ok:"食べた",ng:"お休み中"})[bState(f[0].slice(5))]||"まだ"}」`:`相手の記録を反映しました（食材${f.length}件）`)}
+  return got.length}
+async function shSync(){if(!SH)return false;if(shBusy){shAgain=true;return false}shBusy=true;clearTimeout(shT);const me=SH;let ok=false;
+  try{shMark();shStore();const c=new AbortController(),z=setTimeout(()=>c.abort(),25000);let r;try{r=await fetch(SH.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({v:SH.v}),credentials:"omit",cache:"no-store",signal:c.signal})}finally{clearTimeout(z)}
+    let j;try{j=JSON.parse(await r.text())}catch(e){throw"setup"}if(j.app!=="goyomi")throw"setup";if(j.error||!j.v)throw"net";
+    if(SH===me){shMerge(j.v);SH.at=Date.now();shErr="";ok=true}}
+  catch(e){shErr=e==="setup"?"setup":"net"}
+  if(SH===me)shStore();shBusy=false;shStat();if(shAgain){shAgain=false;shSoon(300)}return ok}
+const shSoon=ms=>{if(SH){clearTimeout(shT);shT=setTimeout(shSync,ms)}};
+const shSaved=()=>shSoon(1200);
+const shWhy=()=>shErr==="setup"?"共有の置き場所から正しい返事がありません。デプロイの「アクセスできるユーザー」が「全員」（「Googleアカウントを持つ全員」ではないほう）になっているか確かめてください。":"いまつながりません。この端末には記録できています。電波が戻ると自動で合わせます。";
+function shStatHTML(){if(shErr)return`<p class="warn" style="font-weight:400">${shWhy()}</p>`;const d=SH&&SH.at?new Date(SH.at):null;return`<p class="tip" style="margin-top:8px">${d?`共有中です。${iso(d)===iso(TODAY)?"":md(d)+" "}${d.getHours()}:${String(d.getMinutes()).padStart(2,"0")}に合わせました。`:"合わせています…"}</p>`}
+function shStat(){const e=$("shStat");if(e)e.innerHTML=shStatHTML()}
+function shPanel(){if(SH)return`<h3 class="bh" id="b-share">夫婦で共有</h3><div id="shStat" role="status">${shStatHTML()}</div><p class="note" style="margin-top:10px">食べた記録、離乳食の設定、夕食の入れ替えが、開いたときと変えたときに自動でそろいます。</p><div class="line"><button class="btn small main" data-sh="send">相手に共有用URLを送る</button><button class="btn small" data-sh="now">今すぐ合わせる</button></div><p><button class="link" data-sh="off">この端末の共有をやめる</button></p>`;
+  return`<h3 class="bh" id="b-share">夫婦で共有</h3><p class="note">2台のスマホの記録を自動でそろえます。記録は自分のGoogleアカウントの中に置かれ、このサイトには載りません。</p><label class="lbl" for="shIn" style="display:block">共有用URL</label><textarea class="field" id="shIn" rows="3" placeholder="https://script.google.com/macros/s/…/exec" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea><p style="margin-top:8px"><button class="btn small main" data-sh="join">つなぐ</button></p>
+  <details class="pantry"><summary>共有用URLの作り方（最初の1回、どちらか1人だけ）</summary><ol class="how shhow">${["パソコンで <b>script.google.com</b> を開き、個人のGoogleアカウントで「新しいプロジェクト」を押す。","最初から入っている文字をすべて消し、下のボタンでコピーしたコードを貼り付けて保存する。","右上の「デプロイ」から「新しいデプロイ」を選び、歯車の「種類の選択」で「ウェブアプリ」を選ぶ。","「次のユーザーとして実行」は「自分」、「アクセスできるユーザー」は「全員」にして「デプロイ」を押す。「Googleアカウントを持つ全員」ではつながりません。","表示された「ウェブアプリ」のURL（最後が /exec）をコピーし、上の欄に貼り付けて「つなぐ」を押す。"].map((t,i)=>`<li><span class="no">${i+1}</span><span>${t}</span></li>`).join("")}</ol><button class="btn small" data-sh="code">コードをコピー</button><p class="note" style="margin-top:12px">「全員」にしても、この長いURLを知っている人しか読み書きできません。URLは夫婦の間だけで使い、ほかの人には送らないでください。</p></details>`}
+async function shAct(a){
+  if(a==="code"){try{await navigator.clipboard.writeText(SH_CODE);toast("コードをコピーしました")}catch(e){openText(SH_CODE)}}
+  else if(a==="join"){const u=shUrl($("shIn").value);if(!u){toast(/google\.com/.test($("shIn").value)?"「ウェブアプリ」のURL（最後が /exec）を貼り付けてください":"共有用URLを貼り付けてください");return}
+    // つなぐ時点の記録は「古い」扱いで出し、すでに共有されている内容を優先する。お休み中だけは安全のため残す
+    const f=shFlat(),v={},t=Date.now();Object.keys(f).forEach(k=>v[k]=[f[k],k.startsWith("food.")&&f[k].s==="ng"?t:0]);const had=bOn();SH={url:u,v,at:0};shErr="";if($("shIn"))$("shIn").blur();toast("つないでいます…");const ok=await shSync();
+    if(!ok){const w=shWhy();SH=null;shStore();shErr="";openSheet("つなげませんでした",`<p>${w}</p><p class="note" style="margin-top:12px">この端末の記録はそのまま残っています。</p>`,1);return}
+    refresh();if(!bOn())toast("つながりました。先に、記録のあるほうのスマホもつないでください");else{toast("つながりました");if(had)jump("b-share");else scrollTo(0,0)}}
+  else if(a==="now"){const e=$("shStat");if(e)e.innerHTML='<p class="tip" style="margin-top:8px">合わせています…</p>';if(await shSync())toast("最新の記録に合わせました")}
+  else if(a==="send")send("夕食ごよみの共有用URLです。\n離乳食の画面（使用中なら「注意・設定」）の「夫婦で共有」に、このメッセージごと貼り付けて「つなぐ」を押してください。\n"+SH.url,"共有用URLをコピーしました");
+  else if(a==="off"){const keep=SH;SH=null;clearTimeout(shT);shStore();renderBaby();jump("b-share");toast("共有をやめました。記録は残っています",()=>{SH=keep;shStore();refresh();shSync()})}}
+function shInit(){if(SH)shSync();document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")shSoon(200)});addEventListener("online",()=>shSoon(500));setInterval(()=>{if(document.visibilityState==="visible")shSoon(0)},90000)}

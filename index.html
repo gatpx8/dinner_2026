@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <style>
 @font-face{font-family:"GoyomiNum";src:url(data:font/woff2;base64,d09GMgABAAAAAAV4AA8AAAAACawAAAUlAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbEBwgBmAANBEICok8h0MBNgIkAzQLHAAEIAWEGgcgDAcbkwcAjsK2bROFyeQpprOdiIdi7NfbRTXh0ayRJJFVs3ikaymE9iPiiSHeXLwrgZD+D7itfwOkhkmkOvECsaIIGzEqx12P64jFr4jp7x3X1p+FE7TzSBP5u17vWWMsWsPGpPhfFNEYAySgzjMNyMJsGxJRO/9HgFh6zgb/+QK1VG0KoVZ4QLWg+ovZy+jggdWjtMFp3zrQBU72ZzxCVoAD+cIiANzZ0+M/hPiLVFYCgxyDoa9dWMAwSBIoplT737sAzYZ4x8njH+uKpQcfEtDaYQjG0cMr5UXZZLEIjBQH+tMDQmzIOIN1Fq8t2QLiEulfyIEwoDfA2LwEJVifpXwJOitMzA5Si2VSvpMH3oNvHEdHKHous5SaQ1YATlEX7fsPb96+3XM3gthogrQYVGaUg0JtoO8zdgrwLTeuRD0hJXmo/bU3WiZCzAwTO+YKLkU34k+IWwikqD1IGoAirCOFBE3bbtuv4grhGsC9xD0q5kyaigdQnRQhzShr8QqoDiHU2Kthf04Thlls+V3KflgtJXVriByTgbFTPi9z+3Iu3boC+FX75bDU9kobg1Y57QVxzaZG1yM2guQQnzFLPr9B4lt3bpRuDMbHS2zbdm2SbaJe2RizWURcMQjNjrDwl8T9JXuElTSN2Jil1CFM6BciNjNFEyRO2Zn3SHzrVulB1O67+Yb9J/QhtteFEA2Zt/MYdOknt5ln4TPid8CwoQL0dtnWK2/Y5/Fq3fondG71E3BGsO527c4jyh2HR/CbvllabmUVuhpHIvamvFpYDJ7TZXc0fYvcB2HqvtNR/KFH8ZkC8Zi4FbTH/cYvJowmzRbMYer63Jr9j39I33zdVSChBxqqmqqNq07OTKqI11s8BmJVJXd04HM0bBr6ZHtym6HehTXOH7QW1G7qJiKq5FkZdZ+W/BU74GlxzTTE6ssP6fL6I2fMNPMjkg9iWQVOeot7mj/0nLhmh7NY+evR33qz+KI4p35HuvjrR9/vhdBZLHcgTc9L/PvB74rZLNOHThsmnul+eDOKczNr1pZm7bUcQ/uGsQVZT2FZ6aelXyQv8LL4ylIk7oXV4DVx88jL9c2dJamzuEV/xQ5iFknisuRVcDq06F5vG712/pQ7d+9HLmndwpxNy/7M0E9fW+IYsrj9NpwRvGWOaanr23MNMr9EyS7Cfz86um5mz9H1NL3Vfk4LfxzVctpN6Yb5Vtbcys2NZRYum3HdW7vAslx9/eD7TivLvQubvYsuavPbvArmmBUZo4r2Md4sLe8WkjOuyIDMq1sHXqxrHSpM0gmLv4od9OgK3KNPjVsJZ0KL2ir6+xtHtg1OyMqbG7Np6kudf6mIlcE3fheZp3Zl3yz50/DclLNgf6A8z80UJh1KLc5xv/JR9hcA/FwuumAf+T/3v3c57RwtgErJZP5YjBcR0v8LHIBQn1LnG8Q28HMDeMRBcE4deGc8eGQlOKQGXLIFtPGfvqwHZbaAPAQwBEGdZTyLOBIhMAWkQIU1bFEqAFEK1prQFhxNqg8PTYm58OsujQNlTTT13SnXGxsgVbceo/q0atZiAEanng9MiCDBgvnBYjGDUUUjg25eY7pFoz4GHNbeAANxXP4GpDZAvW6dfPK5h7V6nZiSDvsxe0ijBpgM3boqSRew6py5GK1kdXUmO2hhXq4uDSD5wArQBF59037y2c5mg3M4q77zDRsDy9MPk+6YtwZNOdz9Wk+UxAQL8JJiyFkPuvzNbEpf8awQ2Q/I//MLnKU=) format("woff2")}
-@font-face{font-family:"ZenAntiqueSub";src:url(titles.woff2?v=dc59b6e8) format("woff2");font-display:swap}
+@font-face{font-family:"ZenAntiqueSub";src:url(titles.woff2?v=8772a220) format("woff2");font-display:swap}
 /* 日めくりカレンダーの刷り色：平日は緑、土曜は青、日曜・祝日は赤。--day が画面全体の差し色になる */
 :root{color-scheme:light;--paper:#fff;--wall:#e9efe9;--ink:#1b211d;--sub:#56605a;--rule:#cdd6cf;--day:#0d6b4a;--day-soft:#e3f0e9;--mark:#ffe065;
   --title:"ZenAntiqueSub","Zen Antique","Hiragino Mincho ProN","Yu Mincho",serif;
@@ -135,6 +135,7 @@ ul,ol{list-style:none}
 .field{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--ink);border-radius:6px;background:var(--paper)}
 textarea.field{resize:vertical;line-height:1.6}
 details.pantry summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer;font-size:15px}
+.shhow b{white-space:nowrap}
 details.pantry p{font-size:15px;padding-bottom:12px;line-height:1.9}
 .bar{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom));z-index:10;background:var(--paper);border-top:1px solid var(--rule);padding:10px 0}
 .bar .w{display:flex;gap:10px}.bar .btn{flex:1}
@@ -278,8 +279,8 @@ a{color:var(--day)}
 <div class="tms" id="tms" hidden role="status"></div>
 <div class="toast" id="toast" popover="manual" role="status"></div>
 
-<script src="data.js?v=dc59b6e8"></script>
-<script src="baby.js?v=dc59b6e8"></script>
+<script src="data.js?v=8772a220"></script>
+<script src="baby.js?v=8772a220"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -356,7 +357,8 @@ const slotOf=t=>[...SLOTS,"stock"].find(s=>LIB[s].has(t));
 const KEY="yushoku_goyomi",OLD=k=>{try{return JSON.parse(localStorage.getItem("dinner_2026_"+k))||{}}catch(e){return{}}};
 const blank=()=>({v:3,people:2,plan:{},made:{},fav:{},memo:{},bought:{},extra:[],baby:null});
 let S=blank();
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{store();shSaved()};
 function fromOld(){
   const S0=blank(),at=(id,slot)=>{const m=id.match(/^(\d+月)-(\d+)$/);if(!m)return"";const r=(recipesByMonth[m[1]]||[]).find(x=>x.d===+m[2]);return replacedDishes[id+"-"+slot]||(r?r[slot].title:"")};
   const mades=OLD("made");Object.keys(mades).forEach(k=>{const m=k.match(/^(\d+)月-(\d+)(?:-(main|side|soup))?$/);if(!m)return;
@@ -586,7 +588,7 @@ $("tms").addEventListener("click",e=>{const b=e.target.closest("[data-x]");if(b)
 
 /* ───────── 設定・バックアップ ───────── */
 $("openSet").addEventListener("click",()=>{ctx={};openSheet("設定・バックアップ",`<p class="lbl">いつもの人数</p><div class="step"><button data-ppl="-1" aria-label="減らす">−</button><output id="ppl">${S.people}人分</output><button data-ppl="1" aria-label="増やす">＋</button></div><p class="note" style="margin-top:6px">材料と買い物リストの分量が変わります。</p>
-  <p class="lbl" style="margin-top:26px">記録を取り出す</p><p class="note" style="margin-bottom:8px">作った記録${Object.keys(S.made).length}品、お気に入り${Object.keys(S.fav).length}品、メモ${Object.keys(S.memo).length}件、入れ替えた献立、離乳食の記録が入ります。記録はこの端末だけに保存されています。</p><button class="btn small" data-bk>記録を送る・コピーする</button>
+  <p class="lbl" style="margin-top:26px">記録を取り出す</p><p class="note" style="margin-bottom:8px">作った記録${Object.keys(S.made).length}品、お気に入り${Object.keys(S.fav).length}品、メモ${Object.keys(S.memo).length}件、入れ替えた献立、離乳食の記録が入ります。記録はこの端末に保存されています。</p><button class="btn small" data-bk>記録を送る・コピーする</button>
   <p class="lbl" style="margin-top:26px"><label for="bkIn">取り出した記録を読み込む</label></p><p class="note" style="margin-bottom:8px">スマホを替えたときや、家族のスマホに同じ献立を入れるときに使います。いまの記録は消えず、足し合わされます。</p><textarea class="field" id="bkIn" rows="3" placeholder="ここに貼り付け"></textarea><p style="margin-top:8px"><button class="btn small" data-rs>読み込む</button></p>`,1)});
 function restore(t){let j;try{j=JSON.parse(t.trim());if(j.v!==3)throw 0}catch(e){toast("読み込めませんでした。取り出した文字を最初から最後まで貼り付けてください");return}
   const obj=o=>o&&typeof o==="object"&&!Array.isArray(o)?o:{};
@@ -608,6 +610,7 @@ addEventListener("resize",()=>{if(view==="calendar"&&(innerWidth>=900)!==!!docum
 document.addEventListener("keydown",e=>{if(view!=="today"||$("sheet").open||/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==="ArrowLeft")goDay(add(cur,-1));if(e.key==="ArrowRight")goDay(add(cur,1),1)});
 bInit();
 show(location.hash.slice(1)||"today");
+shInit();
 if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
