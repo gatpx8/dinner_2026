@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <style>
 @font-face{font-family:"GoyomiNum";src:url(data:font/woff2;base64,d09GMgABAAAAAAV4AA8AAAAACawAAAUlAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbEBwgBmAANBEICok8h0MBNgIkAzQLHAAEIAWEGgcgDAcbkwcAjsK2bROFyeQpprOdiIdi7NfbRTXh0ayRJJFVs3ikaymE9iPiiSHeXLwrgZD+D7itfwOkhkmkOvECsaIIGzEqx12P64jFr4jp7x3X1p+FE7TzSBP5u17vWWMsWsPGpPhfFNEYAySgzjMNyMJsGxJRO/9HgFh6zgb/+QK1VG0KoVZ4QLWg+ovZy+jggdWjtMFp3zrQBU72ZzxCVoAD+cIiANzZ0+M/hPiLVFYCgxyDoa9dWMAwSBIoplT737sAzYZ4x8njH+uKpQcfEtDaYQjG0cMr5UXZZLEIjBQH+tMDQmzIOIN1Fq8t2QLiEulfyIEwoDfA2LwEJVifpXwJOitMzA5Si2VSvpMH3oNvHEdHKHous5SaQ1YATlEX7fsPb96+3XM3gthogrQYVGaUg0JtoO8zdgrwLTeuRD0hJXmo/bU3WiZCzAwTO+YKLkU34k+IWwikqD1IGoAirCOFBE3bbtuv4grhGsC9xD0q5kyaigdQnRQhzShr8QqoDiHU2Kthf04Thlls+V3KflgtJXVriByTgbFTPi9z+3Iu3boC+FX75bDU9kobg1Y57QVxzaZG1yM2guQQnzFLPr9B4lt3bpRuDMbHS2zbdm2SbaJe2RizWURcMQjNjrDwl8T9JXuElTSN2Jil1CFM6BciNjNFEyRO2Zn3SHzrVulB1O67+Yb9J/QhtteFEA2Zt/MYdOknt5ln4TPid8CwoQL0dtnWK2/Y5/Fq3fondG71E3BGsO527c4jyh2HR/CbvllabmUVuhpHIvamvFpYDJ7TZXc0fYvcB2HqvtNR/KFH8ZkC8Zi4FbTH/cYvJowmzRbMYer63Jr9j39I33zdVSChBxqqmqqNq07OTKqI11s8BmJVJXd04HM0bBr6ZHtym6HehTXOH7QW1G7qJiKq5FkZdZ+W/BU74GlxzTTE6ssP6fL6I2fMNPMjkg9iWQVOeot7mj/0nLhmh7NY+evR33qz+KI4p35HuvjrR9/vhdBZLHcgTc9L/PvB74rZLNOHThsmnul+eDOKczNr1pZm7bUcQ/uGsQVZT2FZ6aelXyQv8LL4ylIk7oXV4DVx88jL9c2dJamzuEV/xQ5iFknisuRVcDq06F5vG712/pQ7d+9HLmndwpxNy/7M0E9fW+IYsrj9NpwRvGWOaanr23MNMr9EyS7Cfz86um5mz9H1NL3Vfk4LfxzVctpN6Yb5Vtbcys2NZRYum3HdW7vAslx9/eD7TivLvQubvYsuavPbvArmmBUZo4r2Md4sLe8WkjOuyIDMq1sHXqxrHSpM0gmLv4od9OgK3KNPjVsJZ0KL2ir6+xtHtg1OyMqbG7Np6kudf6mIlcE3fheZp3Zl3yz50/DclLNgf6A8z80UJh1KLc5xv/JR9hcA/FwuumAf+T/3v3c57RwtgErJZP5YjBcR0v8LHIBQn1LnG8Q28HMDeMRBcE4deGc8eGQlOKQGXLIFtPGfvqwHZbaAPAQwBEGdZTyLOBIhMAWkQIU1bFEqAFEK1prQFhxNqg8PTYm58OsujQNlTTT13SnXGxsgVbceo/q0atZiAEanng9MiCDBgvnBYjGDUUUjg25eY7pFoz4GHNbeAANxXP4GpDZAvW6dfPK5h7V6nZiSDvsxe0ijBpgM3boqSRew6py5GK1kdXUmO2hhXq4uDSD5wArQBF59037y2c5mg3M4q77zDRsDy9MPk+6YtwZNOdz9Wk+UxAQL8JJiyFkPuvzNbEpf8awQ2Q/I//MLnKU=) format("woff2")}
-@font-face{font-family:"ZenAntiqueSub";src:url(titles.woff2?v=8553fb5c) format("woff2");font-display:swap}
+@font-face{font-family:"ZenAntiqueSub";src:url(titles.woff2?v=cfc854b6) format("woff2");font-display:swap}
 /* 日めくりカレンダーの刷り色：平日は緑、土曜は青、日曜・祝日は赤。--day が画面全体の差し色になる */
 :root{color-scheme:light;--paper:#fff;--wall:#e9efe9;--ink:#1b211d;--sub:#56605a;--rule:#cdd6cf;--day:#0d6b4a;--day-soft:#e3f0e9;--mark:#ffe065;
   --title:"ZenAntiqueSub","Zen Antique","Hiragino Mincho ProN","Yu Mincho",serif;
@@ -135,6 +135,8 @@ ul,ol{list-style:none}
 .field{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--ink);border-radius:6px;background:var(--paper)}
 textarea.field{resize:vertical;line-height:1.6}
 details.pantry summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer;font-size:15px}
+.ask-t{font-family:var(--title);font-size:21px;line-height:1.4}.blist.subs li{display:grid;grid-template-columns:6.2em 1fr;gap:12px}.blist.subs li b{overflow-wrap:anywhere}.blist.subs li span{text-align:left}
+.h-ask{display:flex;justify-content:space-between;align-items:center}.rc .h-ask h4{margin:0}
 .shhow b{white-space:nowrap}
 details.pantry p{font-size:15px;padding-bottom:12px;line-height:1.9}
 .bar{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom));z-index:10;background:var(--paper);border-top:1px solid var(--rule);padding:10px 0}
@@ -279,8 +281,8 @@ a{color:var(--day)}
 <div class="tms" id="tms" hidden role="status"></div>
 <div class="toast" id="toast" popover="manual" role="status"></div>
 
-<script src="data.js?v=8553fb5c"></script>
-<script src="baby.js?v=8553fb5c"></script>
+<script src="data.js?v=cfc854b6"></script>
+<script src="baby.js?v=cfc854b6"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -438,7 +440,7 @@ const stepHTML=t=>esc(t).replace(/\d+(?:[〜～]\d+)?(?:時間|分半|分|秒)(?
 function recipeHTML(x,d){const k=S.people/2,dates=(S.made[x.title]||[]).filter(Boolean).sort(),cnt=(S.made[x.title]||[]).length,mid="memo-"+x.slot;
   return`<article class="rc" id="rc-${d?x.slot:"one"}" data-slot="${x.slot}" data-t="${esc(x.title)}" ${d?`data-date="${iso(d)}"`:""}>${d?`<span class="rl">${ROLE[x.slot]}</span>`:""}<h3 class="t">${esc(x.title)}</h3><p class="meta">${timeTxt(timeOf(x))}${x.keep?"、"+esc(x.keep):""}${cnt?"、これまでに"+cnt+"回"+(dates.length?"（最後は"+md(fromIso(dates[dates.length-1]))+"）":""):""}</p>
   ${S.memo[x.title]?`<p class="warn" style="margin:0 0 12px;font-weight:400;white-space:pre-wrap">${esc(S.memo[x.title])}</p>`:""}
-  <h4 style="margin-top:0">材料（${x.slot==="stock"?"作りやすい分量":S.people+"人分"}）</h4><ul class="ing">${x.ing.map(i=>{const p=parseIng(i);return`<li><span>${esc(p.n)}</span><span>${esc(x.slot==="stock"?p.q:scaleQ(p.q,k))}</span></li>`}).join("")}</ul>
+  <div class="h-ask"><h4>材料（${x.slot==="stock"?"作りやすい分量":S.people+"人分"}）</h4><button class="link" data-ask>代わり・質問</button></div><ul class="ing">${x.ing.map(i=>{const p=parseIng(i);return`<li><span>${esc(p.n)}</span><span>${esc(x.slot==="stock"?p.q:scaleQ(p.q,k))}</span></li>`}).join("")}</ul>
   <h4>作り方</h4><ol class="how">${x.steps.map((s,i)=>`<li><span class="no">${i+1}</span><span>${stepHTML(s)}</span></li>`).join("")}</ol>${k!==1&&x.slot!=="stock"?'<p class="note" style="margin-top:8px">時間と、手順の中の分量は2人分の目安です。量に合わせて様子を見てください。</p>':""}
   ${x.ing.some(i=>i.includes("はちみつ"))?'<p class="warn">はちみつが入ります。1歳未満の赤ちゃんには与えないでください。</p>':""}
   ${x.tip?`<p class="tip">${esc(x.tip)}</p>`:""}
@@ -608,7 +610,7 @@ document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.cl
 addEventListener("hashchange",()=>show(location.hash.slice(1)));
 addEventListener("resize",()=>{if(view==="calendar"&&(innerWidth>=900)!==!!document.querySelector(".pad"))renderCal()});
 document.addEventListener("keydown",e=>{if(view!=="today"||$("sheet").open||/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==="ArrowLeft")goDay(add(cur,-1));if(e.key==="ArrowRight")goDay(add(cur,1),1)});
-bInit();
+bInit();askInit();
 show(location.hash.slice(1)||"today");
 shInit();
 if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});

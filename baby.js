@@ -156,10 +156,10 @@ function renderBaby(){const el=$("v-baby");$("app").className=bOn()?tone(cur):""
   const meals=Array.from({length:B.meals},(_,i)=>{const q=bMeal(cur,i),x=bDish(q),src=[q.p,q.v1,q.v2].filter(f=>f&&q.src(f)).map(f=>[f,q.src(f).dish]),low=[q.p,q.v1,q.v2,q.t].filter(f=>f&&recent(f));
     return`<article class="rc" id="b-${i}" data-t="離乳食${B_NAME[i]}"><span class="rl">${B_NAME[i]}</span><h3 class="t">${esc(x.stp)}${x.okazu?`<br>${esc(x.okazu)}`:""}</h3>
     ${src.length?`<p class="tip" style="margin-top:8px">夕食の材料から取り分けられます。${src.map(([f,dd])=>`${esc(bN(f))}は「${esc(dd)}」から`).join("、")}。油や調味料を使う前に分けてください。</p>`:""}
-    <h4>1回分の目安</h4><ul class="ing">${x.ing.map(([n,g])=>`<li><span>${esc(n)}</span><span>${esc(g)}</span></li>`).join("")}</ul><h4>作り方</h4><p class="note" style="margin-bottom:8px">「冷凍ストック」の下ごしらえが済んでいれば、湯気が出るまで温めて混ぜるだけです。${q.p&&q.p.t==="fish"?"魚は、市販の離乳食用ペーストでもかまいません。":""}</p><ol class="how">${x.steps.map((s,j)=>`<li><span class="no">${j+1}</span><span>${stepHTML(s)}</span></li>`).join("")}</ol>
+    <div class="h-ask"><h4>1回分の目安</h4><button class="link" data-bask="${i}">代わり・質問</button></div><ul class="ing">${x.ing.map(([n,g])=>`<li><span>${esc(n)}</span><span>${esc(g)}</span></li>`).join("")}</ul><h4>作り方</h4><p class="note" style="margin-bottom:8px">「冷凍ストック」の下ごしらえが済んでいれば、湯気が出るまで温めて混ぜるだけです。${q.p&&q.p.t==="fish"?"魚は、市販の離乳食用ペーストでもかまいません。":""}</p><ol class="how">${x.steps.map((s,j)=>`<li><span class="no">${j+1}</span><span>${stepHTML(s)}</span></li>`).join("")}</ol>
     ${low.length?`<p class="warn" style="font-weight:400">${low.map(f=>esc(bN(f))).join("と")}は食べ始めたばかりです。目安量まで一度に増やさず、前回より少し多いくらいにします。</p>`:""}<div class="line"><button class="btn small" data-balt="${i}">別の組み合わせにする</button></div></article>`}).join("");
   const newC=nf?`<article class="rc" id="b-new"><span class="rl">初めての食材</span><h3 class="t">${esc(nf.n)}を1さじ</h3><p>${iso(cur)===iso(TODAY)?"体調がよければ、":""}1回目の食事で、離乳食用スプーン1さじだけ試します。${nf.id==="white"?"沸騰してから20分ゆでた白身を細かく刻み、ごく少量から。":nf.k==="prot"?esc(bPlain(bProt(nf,st,{...B_AMT[st],yolk:"ごく少量"},0))):nf.k==="staple"?"やわらかく煮て、細かく刻みます。":esc(bPlain(bVeg(nf,st,"")))}</p>${nf.a?`<p class="tip">${esc(nf.a)}は、アレルギー表示の対象になっている食材です。食べたあと2時間ほどは、いつもより様子をよく見てください。</p>`:""}${nf.memo?`<p class="note">${esc(nf.memo)}。</p>`:""}
-    ${iso(cur)===iso(TODAY)?`<div class="line"><button class="btn small main" data-bok="${nf.id}">食べて問題なかった</button><button class="btn small" data-bng="${nf.id}">気になる様子があった</button><button class="btn small" data-brest>今日はやめておく</button></div>`:""}</article>`:"";
+    ${iso(cur)===iso(TODAY)?`<div class="line"><button class="btn small main" data-bok="${nf.id}">食べて問題なかった</button><button class="btn small" data-bng="${nf.id}">気になる様子があった</button><button class="btn small" data-brest>今日はやめておく</button><button class="btn small" data-bask="new">質問する</button></div>`:""}</article>`:"";
   const kj=t=>t.replace(/入り /,"入り").replace(/10倍/,"十倍").replace(/7倍/,"七倍").replace(/5倍/,"五倍"),big=B.meals<3;
   const hero=`<div class="bhero"><div class="head"><div class="w">${nav}</div></div><div class="shina bshina">${Array.from({length:B.meals},(_,i)=>{const x=bDish(bMeal(cur,i)),t=x.okazu||x.stp;return`<button class="${big?"main":""}" data-bj="b-${i}" aria-label="${B_NAME[i]} ${esc(t)}と${esc(x.stp)}の作り方へ"><span class="role">${B_NAME[i]}</span><span class="pair"><span class="name" style="font-size:${big?Math.min(27,nameSize(t,"main")):nameSize(t,"side")}px">${bBr(t)}</span>${x.okazu?`<span class="name sub">${bBr(kj(x.stp))}</span>`:""}</span></button>`}).join("")}</div>
   ${nf?`<button class="bnew" data-bj="b-new"><b>初めての食材</b><span>${esc(bN(nf))}を1さじ</span></button>`:""}
@@ -258,3 +258,54 @@ async function shAct(a){
   else if(a==="send")send("夕食ごよみの共有用URLです。\n離乳食の画面（使用中なら「注意・設定」）の「夫婦で共有」に、このメッセージごと貼り付けて「つなぐ」を押してください。\n"+SH.url,"共有用URLをコピーしました");
   else if(a==="off"){const keep=SH;SH=null;clearTimeout(shT);shStore();renderBaby();jump("b-share");toast("共有をやめました。記録は残っています",()=>{SH=keep;shStore();refresh();shSync()})}}
 function shInit(){if(SH)shSync();document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")shSoon(200)});addEventListener("online",()=>shSoon(500));setInterval(()=>{if(document.visibilityState==="visible")shSoon(0)},90000)}
+
+/* ── 質問 ──
+   まずアプリの中で答えられること（手元の代わり・離乳食の注意）を出し、
+   それ以外は、料理の情報を添えた質問文を持って、開いた人自身のClaudeへ移る。 */
+// 夕食の材料がないときの代わり。1:1で置きかえられないものは量を書く
+const SUBS={"はちみつ":"大さじ1なら、砂糖大さじ1（照りがほしいときは、みりんを少し足す）","みりん":"大さじ1なら、酒大さじ1と砂糖小さじ1","酒":"同じ量の水。肉や魚の下味なら、しょうが汁を少し足す","砂糖":"大さじ1なら、みりん大さじ3（そのぶん酒や水を減らす）","片栗粉":"とろみなら、同量のコーンスターチか、1.5〜2倍の小麦粉。衣なら小麦粉や米粉","小麦粉":"衣なら片栗粉か米粉","酢":"同じ量のレモン汁。香りは変わる","バター":"同じ量のマーガリンか、8割の量のオリーブ油","オリーブ油":"サラダ油","ごま油":"サラダ油。仕上げにすりごまを足すと香りが補える","だし汁":"水と顆粒だし（量は袋の表示どおり）。そのぶん塩や醤油を控える","コンソメ":"同じ量の鶏ガラスープの素","鶏ガラスープの素":"同じ量のコンソメか、顆粒の中華だし","オイスターソース":"大さじ1なら、醤油大さじ1/2と砂糖小さじ1/2に、あれば鶏ガラスープの素を少し","豆板醤":"小さじ1なら、みそ小さじ1と一味唐辛子少々","ポン酢":"大さじ1なら、醤油大さじ1/2と、酢かレモン汁大さじ1/2","牛乳":"無調整の豆乳。沸騰させると分離しやすいので弱火で","生クリーム":"100mlなら、牛乳80mlとバター20g。コクは軽くなり、泡立てる料理には使えない","マヨネーズ":"あえ物なら、無糖ヨーグルトに塩と油を少し","ケチャップ":"大さじ1なら、トマト缶大さじ2と砂糖・酢を少し。煮つめて使う","長ねぎ":"玉ねぎ。薬味なら小ねぎ","小ねぎ":"長ねぎの青いところ","玉ねぎ":"長ねぎ","にんにく":"1かけなら、チューブで小さじ1/2〜1","生姜":"1かけなら、チューブで小さじ1〜2","レモン":"レモン汁なら、市販の果汁か酢","パン粉":"砕いた麩か、細かくした食パン","白菜":"キャベツ","キャベツ":"白菜。水が出やすいので汁気を控える","小松菜":"ほうれん草（下ゆでしてから）","ほうれん草":"小松菜","しめじ":"えのき、しいたけ、まいたけ","しいたけ":"しめじ、えのき、まいたけ","えのき":"しめじ、しいたけ","豚バラ薄切り":"豚こま肉。脂が少ないので油を少し足す","豚こま肉":"豚バラ薄切りか、鶏もも肉のそぎ切り","鶏もも肉":"鶏むね肉。そぎ切りにして片栗粉をまぶすとかたくなりにくい","鶏むね肉":"鶏もも肉","合いびき肉":"豚ひき肉","豚ひき肉":"合いびき肉か鶏ひき肉","絹豆腐":"木綿豆腐","木綿豆腐":"絹豆腐。水切りを長めにする","厚揚げ":"焼いた木綿豆腐","生鮭":"さわら、ぶり、たら"};
+const SUB_AKA={"新玉ねぎ":"玉ねぎ","春キャベツ":"キャベツ","しょうが":"生姜","おろし生姜":"生姜","おろしにんにく":"にんにく","豆腐":"木綿豆腐","サラダ油":"","薄口醤油":""};
+// 離乳食の質問に出てくる言い方のゆれ
+const B_AKA={ninjin:"人参|ニンジン",satsuma:"サツマイモ|さつま芋",hakusai:"ハクサイ|はくさい",kabocha:"カボチャ|南瓜",horen:"ホウレンソウ|ほうれんそう|ほうれん草",daikon:"ダイコン|だいこん",tamanegi:"玉葱|タマネギ|たまねぎ",jaga:"ジャガイモ|じゃが芋",tara:"タラ|鱈|(^|[にはもでのをやと、。「\\s])たら(?!す|り|な)",tai:"鯛|タイの身|(^|[にはもでのをやと、。「\\s])たい(?=で|を|の|は|が|に|も|と|$)",karei:"カレイ|鰈",sake:"しゃけ|サケ|シャケ",sasami:"ささみ|ササミ",mune:"むね肉|胸肉",momo:"もも肉",maguro:"マグロ|鮪",kajiki:"カジキ",sawara:"サワラ|鰆",aji:"アジ|鯵|(^|[にはもでのをやと、。「\\s])あじ(?=で|を|の|に|も|と)",buri:"ブリ|鰤|(^|[にはもでのをやと、。「\\s])ぶり",saba:"サバ|鯖|さば(?!く|き)",shirasu:"シラス",tofu:"とうふ",natto:"なっとう",yogurt:"ヨーグルト",cottage:"カッテージ",yolk:"黄身|卵黄",white:"白身(?!魚)|卵白|全卵|卵焼き",tuna:"ツナ",torihiki:"鶏ひき|鶏ミンチ",butahiki:"豚ひき|豚ミンチ",gyuhiki:"牛ひき|牛ミンチ|合いびき",bread:"食パン|パンがゆ",oat:"オートミール",kinoko:"しめじ|しいたけ|えのき|きのこ",ingen:"いんげん",aspara:"アスパラ",nasu:"ナス|茄子|なす(?!り|る)",kyuri:"キュウリ",komatsuna:"こまつな",cabbage:"きゃべつ",brocco:"ブロッコリ",kabu:"(^|[にはもでのをやと、。「\\s])かぶ(?!る|り|せ|ら)",satoimo:"里いも|さといも",piman:"ピーマン",paprika:"パプリカ",apple:"りんご|リンゴ",banana:"ばなな"};
+// 短いかなの名前は「食べたい」「作ったら」などと紛れるので、上の書き方だけで見分ける
+const B_SHORT=["tai","tara","aji","buri","saba","nasu","kabu"];
+let AK=null;
+const askSubs=ing=>{const o=[];ing.forEach(raw=>{const n=parseIng(raw).n.replace(/（.*/,"").trim(),k=n in SUB_AKA?SUB_AKA[n]:n;if(k&&SUBS[k]&&!o.some(x=>x[0]===n))o.push([n,SUBS[k]])});return o};
+// 同じ役割で、食べたことのある食材だけを代わりに挙げる
+function askBabySubs(q){const m=q.m,used=[q.p,q.v1,q.v2,q.t],out=[],L=(f,ks)=>B_FOOD.filter(g=>g!==f&&!used.includes(g)&&ks.includes(g.k)&&bUse(g,m)&&g.id!=="white").sort((a,b)=>((b.c||b.t)===(f.c||f.t))-((a.c||a.t)===(f.c||f.t))).slice(0,5);
+  const A=B_AMT[q.st],amt=g=>g.k!=="prot"?bN(g):`${g.id==="yolk"&&bState("white")==="ok"?"卵":bN(g)}（${({tofu:A.tofu,dairy:A.dairy,yolk:bState("white")==="ok"?A.egg:A.yolk,cottage:q.st===7?"10〜15g":q.st===9?"15〜20g":"20g",shirasu:q.st===7?"10g":"15g",natto:q.st===7?"10〜15g":"20g"})[g.t]||A.fish}）`;
+  [[q.p,["prot"]],[q.v1,["veg"]],[q.v2,["veg"]]].forEach(([f,ks])=>{if(!f)return;const g=L(f,ks);out.push([bN(f),g.length?g.map(amt).join("、"):"食べたことのある食材には、まだ代わりがありません"])});
+  if(q.t.id!=="rice")out.push([bN(q.t),bKayu()+"（"+A.rice+"）"]);return out}
+// 質問に出てきた言葉から、AIに聞く前に必ず知らせること
+function askWarn(t,m){const o=[],has=r=>r.test(t);
+  if(has(/はちみつ|ハチミツ|蜂蜜|黒糖|黒砂糖/)&&m<12)o.push("はちみつは1歳まで与えません。加熱しても安全になりません。黒糖も1歳までは避けてください。");
+  if(has(/じんましん|蕁麻疹|発疹|湿疹|ぶつぶつ|赤くな|腫れ|吐い|吐く|嘔吐|下痢|発熱|熱が(ある|出|で|上)|ぐったり|息苦|ゼーゼー|咳|むせ|詰ま|アレルギー(症状|反応)|かゆい|かゆみ|痒/))o.push("症状があるときは、AIに聞かず小児科へ相談してください。息苦しそう、ぐったりしている、何度も吐く、顔色が悪いときは、すぐに119番へ。");
+  if(has(/刺身|刺し身|生魚|半熟|生卵|イクラ|のたたき/))o.push("生の魚や卵、半熟卵は使いません。中まで火を通します。");
+  if(has(/ナッツ|ピーナッツ|落花生|アーモンド|くるみ|枝豆|大豆の|餅|おもち|切りもち|もちを|白玉|ミニトマト|ぶどう|こんにゃく/))o.push("丸いもの、固い豆やナッツ、もち類は、のどに詰まるおそれがあります。この時期は使わないでください。");
+  if(has(/牛乳/)&&m<12)o.push("牛乳は、1歳までは飲み物としては与えません。料理に少し使う程度にします。");
+  B_FOOD.forEach(f=>{const hit=(!B_SHORT.includes(f.id)&&(t.includes(bN(f))||t.includes(f.n)))||(B_AKA[f.id]&&new RegExp(B_AKA[f.id]).test(t));if(!hit)return;const n=bN(f),s=bState(f.id);
+    if(s==="ng")o.push(`${n}は「お休み中」です。小児科で確認できるまで使わないでください。`);
+    else if(f.m>m)o.push(`${n}は${f.m}か月ごろからが目安です。`);
+    else if(!s)o.push(`${n}は、まだ「食べた」になっていません。代わりにたくさん使わず、初めての食材として1さじから試してください。${f.a?`（${f.a}はアレルギー表示の対象です）`:""}`)});
+  return o}
+function askText(){const q=$("askQ").value.trim(),a=AK;if(a.kind==="dish")return`夕食の料理について質問です。\n\n質問：${q}\n\n料理：${a.title}（${ROLE[a.slot]||"作り置き"}、${a.slot==="stock"?"作りやすい分量":"2人分"}）\n材料：${a.ing.join("、")}\n作り方：${a.steps.map((s,i)=>i+1+". "+s).join(" ")}\n\n家庭で作ります。結論を先に、短く答えてください。代わりを使う場合は分量と作り方の違いも教えてください。`;
+  const d=a.d,m=bAge(d).m,st=B_STAGE[bStage(d)],L=s=>B_FOOD.filter(f=>bState(f.id)===s).map(bN).join("、");
+  return`離乳食について質問です。\n\n質問：${q}\n\n${a.title?`料理：${a.title}\n材料：${a.ing.join("、")}\n作り方：${a.steps.map((s,i)=>i+1+". "+s).join(" ")}\n`:""}月齢：${m}か月（${st.n}、${st.s}）\n食べて問題なかった食材：${L("ok")||"なし"}\n${L("ng")?`気になる様子があって休んでいる食材（使わない）：${L("ng")}\n`:""}\n結論を先に、短く答えてください。代わりを使う場合は1回分の量と下ごしらえも教えてください。食べたことのない食材を挙げるときは「初めて」と書いてください。${m<12?"はちみつは使いません。":""}時期や量に迷いがあるときや、体調に関わることは、小児科や保健師への相談をすすめてください。`}
+function askWarnDraw(){const b=$("askW");if(!b||AK.kind==="dish")return;const w=askWarn($("askQ").value,bAge(AK.d).m);b.innerHTML=w.map(x=>`<p class="warn" style="font-weight:400">${esc(x)}</p>`).join("")}
+function openAsk(a){AK=a;const baby=a.kind!=="dish",subs=baby?(a.q?askBabySubs(a.q):[]):askSubs(a.ing),ex=baby?(a.q?["しらすで代用してもいい？","冷凍できる？","食べないときの工夫は？"]:["どう食べさせるといい？","どのくらいずつ増やす？"]):["材料が足りないときは？","作り置きできる？","半分の量で作るには？"];
+  openSheet("代わり・質問",`<p class="ask-t">${esc(a.title)}</p>
+  ${subs.length?`<h3 class="bh">手元にないときの代わり</h3><ul class="blist subs">${subs.map(([n,t])=>`<li><b>${esc(n)}</b><span>${esc(t)}</span></li>`).join("")}</ul>${baby?'<p class="note">食べて問題がなかった食材だけを挙げています。</p>':""}`:""}
+  <h3 class="bh"><label for="askQ">ほかの質問をClaudeに聞く</label></h3><textarea class="field" id="askQ" rows="3" placeholder="例：${ex[0]}"></textarea>
+  <div class="pick" style="margin-top:10px">${ex.map(t=>`<button data-askx="${esc(t)}">${esc(t)}</button>`).join("")}</div><div id="askW" role="status"></div>
+  <p style="margin-top:14px"><button class="btn main" data-askgo>Claudeを開いて聞く</button></p>
+  <p class="note" style="margin-top:12px">質問文を持ってClaudeが開くので、内容を見てから送信してください。入力欄が空のときは、長押しして貼り付けます（質問文はコピー済みです）。</p>
+  <p class="note" style="margin-top:8px">開いた人のClaudeの利用枠を使います。料理の内容${baby?"、月齢、食べた食材とお休み中の食材":""}を添えます。${baby?"生年月日は入りません。":""}</p>${baby?'<p class="note" style="margin-top:8px">AIの答えは間違うことがあります。迷うときや体調のことは、小児科や区役所の栄養相談へ。</p>':""}`)}
+function askCopy(t){try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).catch(()=>{});return}}catch(e){}}
+function askInit(){
+  document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const D=b.dataset;
+    if("ask"in D){const A=b.closest(".rc"),x=A.dataset.date?menu(fromIso(A.dataset.date))[A.dataset.slot]:find(A.dataset.slot,A.dataset.t);if(x)openAsk({kind:"dish",title:x.title,slot:A.dataset.slot,ing:x.ing,steps:x.steps})}
+    else if(D.bask!=null){if(D.bask==="new"){const f=bNew(cur);openAsk({kind:"new",title:bN(f)+"を初めて試す",d:cur,ing:[bN(f)],steps:["離乳食用スプーン1さじだけ試す"]})}
+      else{const q=bMeal(cur,+D.bask),x=bDish(q);openAsk({kind:"meal",title:[x.stp,x.okazu].filter(Boolean).join("、"),d:cur,q,ing:x.ing.map(i=>i.join("")),steps:x.steps})}}
+    else if(D.askx){$("askQ").value=D.askx;askWarnDraw()}
+    else if("askgo"in D){if(!$("askQ").value.trim()){toast("質問を入れてください");$("askQ").focus();return}const t=askText();askCopy(t);window.open("https://claude.ai/new?q="+encodeURIComponent(t),"_blank","noopener")}});
+  $("shB").addEventListener("input",e=>{if(e.target.id==="askQ")askWarnDraw()})}
