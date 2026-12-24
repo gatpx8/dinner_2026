@@ -134,30 +134,38 @@ function bDish(q){const{p,v1,v2,t,st}=q,A=B_AMT[st],egg=p&&p.id==="yolk"&&bState
 const B_NAME=["1回目","2回目","3回目"];
 
 /* ── 画面 ── */
-function bTodayCard(){const el=$("babyToday");if(!el)return;const on=bOn(),m=on?bAge(cur).m:0;el.hidden=!on||m<7||m>=19;if(el.hidden)return;const a=bAge(cur),f=bNew(cur);
-  el.innerHTML=`<h2>離乳食<small>${a.m}か月${a.d}日</small></h2>${Array.from({length:S.baby.meals},(_,i)=>{const x=bDish(bMeal(cur,i));return`<button class="row" data-bgo="b-${i}" style="grid-template-columns:58px 1fr"><span class="bn">${B_NAME[i]}</span><span><span class="m">${esc(x.okazu||x.stp)}</span><span class="s">${esc(x.okazu?x.stp:"")}</span></span></button>`}).join("")}${f?`<button class="row" data-bgo="b-new" style="grid-template-columns:58px 1fr"><span class="bn">初めて</span><span><span class="m">${esc(bN(f))}を1さじ</span></span></button>`:""}`}
+// 料理名は「の」「と」「入り」の後ろでだけ改行させる
+const bBr=t=>esc(t).replace(/の|と(?!ろ)|入り ?/g,m=>m+"<wbr>");
+const bShown=d=>{if(!bOn())return false;const m=bAge(d).m;return m>=7&&m<19};
+function bStrip(d){if(!bShown(d))return"";const f=bNew(d);
+  return`<div class="bstrip"><span class="bs-h">離乳食</span>${Array.from({length:S.baby.meals},(_,i)=>{const x=bDish(bMeal(d,i));return`<button data-bgo="b-${i}"><small>${B_NAME[i]}</small><span>${bBr(x.okazu||x.stp)}</span></button>`}).join("")}${f?`<button data-bgo="b-new"><small>初めて</small><span>${esc(bN(f))}を<wbr>1さじ</span></button>`:""}</div>`}
 function bFoods(setup){const G=[["主食","staple"],["たんぱく質","prot"],["野菜・いも","veg"],["果物","fruit"]],m=setup?9:Math.max(9,bAge(TODAY).m);
   return G.map(([t,k])=>`<p class="lbl">${t}</p><div class="pick foods">${B_FOOD.filter(f=>(f.k===k||(k==="prot"&&f.k==="other"))&&f.m<=m).map(f=>{const s=setup?(bDraft[f.id]?"ok":""):bState(f.id);return`<button data-food="${f.id}" class="f-${s||"no"}" aria-label="${esc(f.n)}：${s==="ok"?"食べた":s==="ng"?"お休み中":"まだ"}">${esc(f.n)}</button>`}).join("")}</div>`).join("")}
-let bDraft={rice:1},bBirth="";
+let bDraft={rice:1},bBirth="",bView="menu";
 function renderBaby(){const el=$("v-baby");$("app").className=bOn()?tone(cur):"";
   if(!bOn()){el.innerHTML=`<div class="head"><div class="w"><h2 class="bt">離乳食をはじめる</h2><p class="note">生年月日と記録はこの端末だけに保存され、サイトには載りません。</p></div></div><div class="w bpad"><label class="lbl" for="bBirth" style="display:block">生年月日</label><input class="field" type="date" id="bBirth" value="${bBirth}" max="${iso(TODAY)}" style="max-width:260px"><p class="lbl" style="margin-top:22px">おかゆの固さ</p><div class="pick" id="bk0">${[10,7,5,2].map(k=>`<button data-k0="${k}" aria-pressed="${(bDraft.k||7)===k}">${{10:"10倍がゆ",7:"7倍がゆ",5:"5倍がゆ",2:"軟飯"}[k]}</button>`).join("")}</div><h3 class="bh">もう食べたもの</h3><p class="note">食べて問題がなかったものを押してください。献立には、ここで選んだものだけを使います。</p>${bFoods(1)}<p style="margin-top:22px"><button class="btn main" id="bStart">この内容ではじめる</button></p></div>`;return}
-  const a=bAge(cur),st=bStage(cur),I=B_STAGE[st],B=S.baby;
-  const nav=`<div class="head"><div class="w"><div class="mon"><button class="btn" data-bd="-1" aria-label="前の日">‹</button><h2><small>${a.m}か月${a.d}日</small>${mdw(cur)}</h2><button class="btn" data-bd="1" aria-label="次の日">›</button></div>${iso(cur)!==iso(TODAY)?'<p style="text-align:center"><button class="link" data-bd="0">今日に戻る</button></p>':""}<p class="bst">${a.m<7||a.m>=19?"":`${I.n}　${I.s}`}</p></div></div>`;
-  if(a.m<7||a.m>=19){el.innerHTML=nav+`<div class="w bpad"><p>${a.m<7?"ここの献立は、1日2回食になる生後7か月ごろから使えます。それまでは、なめらかにすりつぶしたおかゆを1さじずつ、様子を見ながら進めてください。":"1歳半をすぎたら、大人の献立を薄味・小さめにして一緒に食べられます。丸いものや固い豆・ナッツは、引き続き避けてください。"}</p>${bSettings()}</div>`;return}
+  const a=bAge(cur),st=bStage(cur),I=B_STAGE[st],B=S.baby,ok=bShown(cur);
+  const tabs=`<div class="btabs" role="tablist">${[["menu","献立"],["stock","冷凍ストック"],["foods","食べたもの"],["care","注意・設定"]].map(([k,n])=>`<button role="tab" data-bv="${k}" aria-selected="${bView===k}">${n}</button>`).join("")}</div>`;
+  const nav=`<div class="mon"><button class="btn" data-bd="-1" aria-label="前の日">‹</button><h2><small>${iso(cur)===iso(TODAY)?"今日　":""}${a.m}か月${a.d}日</small>${mdw(cur)}</h2><button class="btn" data-bd="1" aria-label="次の日">›</button></div>${iso(cur)!==iso(TODAY)?'<p style="text-align:center"><button class="link" data-bd="0">今日に戻る</button></p>':""}`;
+  if(bView==="foods"){el.innerHTML=tabs+`<div class="w bpad bsheet"><h3 class="bh">食べたものの記録</h3><p class="note">押すたびに「まだ → 食べた → お休み中」と変わります。食べたものだけを献立に使い、お休み中のものは出しません。</p><p class="legend"><span class="f-ok">食べた</span><span class="f-ng">お休み中</span><span class="f-no">まだ</span></p>${bFoods()}</div>`;return}
+  if(bView==="care"){el.innerHTML=tabs+`<div class="w bpad bsheet">${bCare()}${bSettings()}</div>`;return}
+  if(!ok){el.innerHTML=tabs+`<div class="head"><div class="w">${nav}</div></div><div class="w bpad bsheet"><p>${a.m<7?"ここの献立は、1日2回食になる生後7か月ごろから使えます。それまでは、なめらかにすりつぶしたおかゆを1さじずつ、様子を見ながら進めてください。":"1歳半をすぎたら、大人の献立を薄味・小さめにして一緒に食べられます。丸いものや固い豆・ナッツは、引き続き避けてください。"}</p></div>`;return}
+  if(bView==="stock"){el.innerHTML=tabs+`<div class="w bpad bsheet">${bStock()}</div>`;return}
   const nf=bNew(cur),tk=bTake(cur),recent=f=>{const r=B.food[f.id];return r&&r.d&&(TODAY-fromIso(r.d))/864e5<14};
-  const tips=[];if(a.m>=8&&B.kayu>=7&&st===7)tips.push("おかゆは5倍がゆ（全がゆ）も試せるころです。下の設定で変えられます。");if(a.m>=9&&B.meals===2)tips.push("9か月ごろからは3回食へ進む時期です。2回分をしっかり食べられていたら、下の設定で3回に変えてください。");if(st>=9&&B.kayu>=5)tips.push("後期は、5倍がゆから軟飯へ少しずつ進めます。");
+  const tips=[];if(a.m>=8&&B.kayu>=7&&st===7)tips.push("おかゆは5倍がゆ（全がゆ）も試せるころです。「注意・設定」で変えられます。");if(a.m>=9&&B.meals===2)tips.push("9か月ごろからは3回食へ進む時期です。2回分をしっかり食べられていたら、「注意・設定」で3回に変えてください。");if(st>=9&&B.kayu>=5)tips.push("後期は、5倍がゆから軟飯へ少しずつ進めます。");
   const meals=Array.from({length:B.meals},(_,i)=>{const q=bMeal(cur,i),x=bDish(q),src=[q.p,q.v1,q.v2].filter(f=>f&&q.src(f)).map(f=>[f,q.src(f).dish]),low=[q.p,q.v1,q.v2,q.t].filter(f=>f&&recent(f));
     return`<article class="rc" id="b-${i}" data-t="離乳食${B_NAME[i]}"><span class="rl">${B_NAME[i]}</span><h3 class="t">${esc(x.stp)}${x.okazu?`<br>${esc(x.okazu)}`:""}</h3>
     ${src.length?`<p class="tip" style="margin-top:8px">夕食の材料から取り分けられます。${src.map(([f,dd])=>`${esc(bN(f))}は「${esc(dd)}」から`).join("、")}。油や調味料を使う前に分けてください。</p>`:""}
-    <h4>1回分の目安</h4><ul class="ing">${x.ing.map(([n,g])=>`<li><span>${esc(n)}</span><span>${esc(g)}</span></li>`).join("")}</ul><h4>作り方</h4><p class="note" style="margin-bottom:8px">下の「1週間分の冷凍ストック」があれば、下ごしらえは飛ばして、湯気が出るまで温めるだけです。${q.p&&q.p.t==="fish"?"魚は、市販の離乳食用ペーストでもかまいません。":""}</p><ol class="how">${x.steps.map((s,j)=>`<li><span class="no">${j+1}</span><span>${stepHTML(s)}</span></li>`).join("")}</ol>
+    <h4>1回分の目安</h4><ul class="ing">${x.ing.map(([n,g])=>`<li><span>${esc(n)}</span><span>${esc(g)}</span></li>`).join("")}</ul><h4>作り方</h4><p class="note" style="margin-bottom:8px">「冷凍ストック」の下ごしらえが済んでいれば、湯気が出るまで温めて混ぜるだけです。${q.p&&q.p.t==="fish"?"魚は、市販の離乳食用ペーストでもかまいません。":""}</p><ol class="how">${x.steps.map((s,j)=>`<li><span class="no">${j+1}</span><span>${stepHTML(s)}</span></li>`).join("")}</ol>
     ${low.length?`<p class="warn" style="font-weight:400">${low.map(f=>esc(bN(f))).join("と")}は食べ始めたばかりです。目安量まで一度に増やさず、前回より少し多いくらいにします。</p>`:""}<div class="line"><button class="btn small" data-balt="${i}">別の組み合わせにする</button></div></article>`}).join("");
   const newC=nf?`<article class="rc" id="b-new"><span class="rl">初めての食材</span><h3 class="t">${esc(nf.n)}を1さじ</h3><p>${iso(cur)===iso(TODAY)?"体調がよければ、":""}1回目の食事で、離乳食用スプーン1さじだけ試します。${nf.id==="white"?"沸騰してから20分ゆでた白身を細かく刻み、ごく少量から。":nf.k==="prot"?esc(bPlain(bProt(nf,st,{...B_AMT[st],yolk:"ごく少量"},0))):nf.k==="staple"?"やわらかく煮て、細かく刻みます。":esc(bPlain(bVeg(nf,st,"")))}</p>${nf.a?`<p class="tip">${esc(nf.a)}は、アレルギー表示の対象になっている食材です。食べたあと2時間ほどは、いつもより様子をよく見てください。</p>`:""}${nf.memo?`<p class="note">${esc(nf.memo)}。</p>`:""}
     ${iso(cur)===iso(TODAY)?`<div class="line"><button class="btn small main" data-bok="${nf.id}">食べて問題なかった</button><button class="btn small" data-bng="${nf.id}">気になる様子があった</button><button class="btn small" data-brest>今日はやめておく</button></div>`:""}</article>`:"";
-  el.innerHTML=nav+`<div class="bwrap"><div class="cooking" style="margin-top:0">${tips.map(t=>`<p class="tip" style="margin:0 0 10px">${t}</p>`).join("")}${meals}${newC}</div><div class="w bpad">
-  <h3 class="bh">夕食から取り分ける</h3>${tk.length?`<p class="note">油や調味料を使う前に、使う分だけ先に分けます。生の肉や魚に触れる前の、清潔なまな板と包丁で。</p><ul class="blist">${tk.map(t=>`<li><b>${esc(bN(t.f))}</b><span>${esc(t.dish)}</span></li>`).join("")}</ul>`:'<p class="note">この日の夕食には、いま食べられる材料がありません。冷凍ストックを使ってください。</p>'}
-  ${bStock()}
-  <h3 class="bh">食べたものの記録</h3><p class="note">押すたびに「まだ → 食べた → お休み中」と変わります。食べたものだけを献立に使い、お休み中のものは出しません。</p><p class="legend"><span class="f-ok">食べた</span><span class="f-ng">お休み中</span><span class="f-no">まだ</span></p>${bFoods()}
-  ${bCare()}${bSettings()}</div></div>`}
+  const kj=t=>t.replace(/入り /,"入り").replace(/10倍/,"十倍").replace(/7倍/,"七倍").replace(/5倍/,"五倍"),big=B.meals<3;
+  const hero=`<div class="bhero"><div class="head"><div class="w">${nav}</div></div><div class="shina bshina">${Array.from({length:B.meals},(_,i)=>{const x=bDish(bMeal(cur,i)),t=x.okazu||x.stp;return`<button class="${big?"main":""}" data-bj="b-${i}" aria-label="${B_NAME[i]} ${esc(t)}と${esc(x.stp)}の作り方へ"><span class="role">${B_NAME[i]}</span><span class="pair"><span class="name" style="font-size:${big?Math.min(27,nameSize(t,"main")):nameSize(t,"side")}px">${bBr(t)}</span>${x.okazu?`<span class="name sub">${bBr(kj(x.stp))}</span>`:""}</span></button>`}).join("")}</div>
+  ${nf?`<button class="bnew" data-bj="b-new"><b>初めての食材</b><span>${esc(bN(nf))}を1さじ</span></button>`:""}
+  <div class="act"><button class="btn main" data-bj="b-0">作り方を見る</button><button class="btn" data-bv="stock">冷凍ストック</button></div><p class="bst">${I.n}の固さ：${I.s}</p></div>`;
+  const take=tk.length?`<div class="btake"><h3 class="bh">夕食から取り分ける</h3><p class="note">油や調味料を使う前に、使う分だけ先に分けます。生の肉や魚に触れる前の、清潔なまな板と包丁で。</p><ul class="blist">${tk.map(t=>`<li><b>${esc(bN(t.f))}</b><span>${esc(t.dish)}</span></li>`).join("")}</ul></div>`:"";
+  el.innerHTML=tabs+`<div class="bwrap">${hero}<div class="cooking">${tips.map(t=>`<p class="tip" style="margin:0 0 10px">${t}</p>`).join("")}${meals}${newC}${take}</div></div>`}
 function bStock(){const need=new Map();let kay=0;for(let i=0;i<7;i++){const d=add(cur,i),m=bAge(d).m;if(m>=19)break;for(let j=0;j<S.baby.meals;j++){const q=bMeal(d,j);if(q.t.id==="rice")kay++;[q.v1,q.v2,q.p].forEach(f=>{if(f&&!["dairy","tofu","yolk","cottage"].includes(f.t)&&f.c!=="banana"&&f.c!=="tomato"&&!(q.src(f)))need.set(f,(need.get(f)||0)+1)})}}
   const g=B_AMT[bStage(cur)].g,k=S.baby.kayu,w={10:900,7:630,5:450,2:225,1:120}[k],per={rice:65,9:85}[bStage(cur)===7?"rice":9];
   return`<h3 class="bh" id="b-stock">1週間分の冷凍ストック</h3><p class="note">${md(cur)}から7日間で使う分です。火を通してつぶすか刻み、よく冷ましてから1回分ずつ凍らせます。1週間を目安に使い切り、解かしたものは凍らせ直しません。使うときは湯気が出るまで加熱して、人肌に冷まします。</p>
@@ -178,6 +186,8 @@ function bInit(){
     if(b.id==="bStart"){const v=$("bBirth").value;if(!/^\d{4}-\d\d-\d\d$/.test(v)||fromIso(v)>TODAY){toast("生年月日を入れてください");$("bBirth").focus();return}
       const food={};B_FOOD.forEach(f=>{if(bDraft[f.id])food[f.id]={s:"ok"}});S.baby={birth:v,food,kayu:bDraft.k||7,meals:2,slow:0,shop:1,alt:{}};save();cur=TODAY;renderBaby();scrollTo(0,0);toast("離乳食の献立ができました");return}
     if(!bOn())return;
+    if(D.bv){bView=D.bv;renderBaby();scrollTo(0,0);return}
+    if(D.bj){jump(D.bj);return}
     if(D.bd!=null){cur=+D.bd?add(cur,+D.bd):TODAY;renderBaby();scrollTo(0,0)}
     else if(D.food){const s=bState(D.food),old=B.food[D.food],id=D.food;if(!s)B.food[id]={s:"ok",d:iso(TODAY)};else if(s==="ok")B.food[id]={...old,s:"ng"};else delete B.food[id];save();redraw();toast(bN(bF(id))+"を「"+({ok:"食べた",ng:"お休み中"}[bState(id)]||"まだ")+"」にしました",()=>{if(old)B.food[id]=old;else delete B.food[id];save();refresh()})}
     else if(D.bok){B.food[D.bok]={s:"ok",d:iso(TODAY)};save();redraw();toast(bN(bF(D.bok))+"を記録しました。次から献立に使います")}
@@ -186,7 +196,7 @@ function bInit(){
     else if(D.balt!=null){B.alt=B.alt||{};const k=iso(cur)+"-"+D.balt;B.alt[k]=(B.alt[k]||0)+1;const lim=iso(add(TODAY,-7));Object.keys(B.alt).forEach(z=>{if(z.slice(0,10)<lim)delete B.alt[z]});save();redraw()}
     else if(D.bset){const[k,v]=D.bset.split(":");B[k]=+v;save();redraw()}});
   el.addEventListener("change",e=>{if(e.target.id==="bEdit"){const v=e.target.value;if(/^\d{4}-\d\d-\d\d$/.test(v)&&fromIso(v)<=TODAY){S.baby.birth=v;save();renderBaby()}}});
-  $("babyToday").addEventListener("click",e=>{const b=e.target.closest("[data-bgo]");if(!b)return;show("baby");const t=$(b.dataset.bgo);if(t)t.scrollIntoView({block:"start"})})}
+}
 // 取り出した記録を読み込むとき、離乳食の記録も形を確かめて足し合わせる
 function bRestore(j){if(!j||typeof j!=="object"||!/^\d{4}-\d\d-\d\d$/.test(j.birth))return;const cur0=bOn()?S.baby:{birth:j.birth,food:{},kayu:7,meals:2,slow:0,shop:1,alt:{}};
   if(!bOn()){if([10,7,5,2,1].includes(j.kayu))cur0.kayu=j.kayu;if([2,3].includes(j.meals))cur0.meals=j.meals;cur0.slow=j.slow?1:0;cur0.shop=j.shop===0?0:1}
