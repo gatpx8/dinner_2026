@@ -1,6 +1,6 @@
 // 電波が弱いときも開けるようにする。つながるときは必ず新しい版を取りに行く。
 const C="goyomi-v3";
-const FILES=["./","index.html","data.js","titles.woff2","manifest.json","icon-180.png","icon-192.png"];
+const FILES=["./","index.html","data.js","baby.js","titles.woff2","manifest.json","icon-180.png","icon-192.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:"reload"})))).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("goyomi-")&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{
